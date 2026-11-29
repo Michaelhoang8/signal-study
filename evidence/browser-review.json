@@ -1,0 +1,68 @@
+{
+  "reviewed_at": "2026-11-29T20:24:37.004384+00:00",
+  "method": "Parent-agent actual CUA interaction with running app; downloaded bytes independently verified with Python hashlib/wave. No local Playwright execution.",
+  "observations": {
+    "default_source": "5694-64038-0002",
+    "default_frames": 140320,
+    "default_output_rms_dbfs_display": -22.3,
+    "default_output_peak_dbfs_display": -5.6,
+    "default_clamps": 0,
+    "input_inspection": {
+      "seconds_display": 4.394,
+      "frequency_hz": 1000,
+      "amplitude_dbfs_display": -48.3
+    },
+    "controlled_clamp": {
+      "ratio": 1,
+      "threshold_db": 0,
+      "makeup_db": 18,
+      "ceiling": 0.4,
+      "clamped_samples": 43253,
+      "output_peak_dbfs_display": -8.0,
+      "output_rms_dbfs_display": -11.6
+    },
+    "cancel": "One-sample blocks; Process then Cancel cleared output metrics and disabled processed playback/exports.",
+    "source_change": {
+      "id": "3000-15664-0002",
+      "processed_frames": 114720
+    },
+    "qualification": {
+      "block_milliseconds": 8,
+      "median_browser_call_ms_display": 0,
+      "p99_browser_call_ms_display": 0.1,
+      "timing_limit": "Short calls may fall below timer resolution; zero median is not zero work."
+    },
+    "mobile": {
+      "requested_viewport": [
+        390,
+        844
+      ],
+      "document_width": 375,
+      "horizontal_overflow": false,
+      "spectrum_bottom": 890.1875,
+      "time_cursor_top": 904.1875
+    },
+    "font": "Barlow loaded",
+    "legacy": "1024-point FFT Analyze completed",
+    "browser_warning_error_logs": []
+  },
+  "download": {
+    "wav": "evidence/browser-processed.wav",
+    "report": "evidence/browser-report.json",
+    "wav_sha256": "d6b750f7b334baa6b671bf9ae7abf61e689b587a816081e1a39ac8fcc840b50b",
+    "pcm_format_channels_width_rate_frames": [
+      1,
+      2,
+      16000,
+      140320
+    ],
+    "matches_retained_independently_checked_example": true,
+    "report_source_and_wasm_hashes_match": true
+  },
+  "resolved_layout_finding": "Canvas intrinsic size extended a grid row underneath following controls; bounded minmax(0,1fr) row and min-height:0 fixed containment. Actual recaptures passed; authored CI asserts plot geometry at three widths.",
+  "limits": [
+    "Viewport emulation, not physical device testing.",
+    "No subjective listening assessment or local playback/recording claim.",
+    "Hosted CI and its video runner authored but not yet executed."
+  ]
+}

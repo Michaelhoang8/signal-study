@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check core.js && node --check app.js"
+    "check": "node --check core.js && node --check app.js && node --check web/studio.js && node --check web/worker.js && node --check web/dsp.js && node --check web/analysis.js"
   },
   "engines": {
     "node": ">=22"

@@ -1,0 +1,44 @@
+{
+  "format": "signal-study/qualified-audio-v2",
+  "source": "5694-64038-0002",
+  "source_sha256": "c9d4e970210d3bb3045908bb7f4e0781affdf27c4fb45d7e6672fa7912be67a5",
+  "wasm_sha256": "5da15f298e705d7d76656e963945cf0fcf33773fc774725ac1aac452aa06e915",
+  "output_wav_sha256": "d6b750f7b334baa6b671bf9ae7abf61e689b587a816081e1a39ac8fcc840b50b",
+  "config": {
+    "rate": 16000,
+    "highpass": 80,
+    "notch": 60,
+    "threshold_db": -24,
+    "ratio": 4,
+    "attack_ms": 8,
+    "release_ms": 180,
+    "makeup_db": 6,
+    "ceiling": 0.98
+  },
+  "block": 128,
+  "metrics": {
+    "frames": 140320,
+    "clamped": 0,
+    "input_peak": 0.442718505859375,
+    "output_peak": 0.521858811378479,
+    "input_rms": 0.06683436292829385,
+    "output_rms": 0.07670932886071273,
+    "minimum_gain": 0.3541109602508151
+  },
+  "browser_timing": {
+    "processMilliseconds": 619.0999999642372,
+    "calls": 1097,
+    "medianMilliseconds": 0,
+    "p99Milliseconds": 0.10000002384185791
+  },
+  "spectrum": {
+    "size": 512,
+    "hop": 128,
+    "window": "periodic Hann",
+    "coherentGain": 0.5,
+    "units": "one-sided amplitude dBFS, not PSD",
+    "boundary": "Complete windows only; frame-center inspection, no padding."
+  },
+  "encoding": "Mono PCM16, round-half-away from zero, signed endpoint clamp. No output normalization or playback gain is baked into exported WAV.",
+  "limits": "No clinical, subjective quality, physical-device or real-time deadline claim. Browser timings include adapter overhead; total includes worker yields."
+}

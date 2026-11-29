@@ -1,7 +1,21 @@
+@font-face {
+  font-family: Barlow;
+  src: url('/web/fonts/Barlow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('/web/fonts/Barlow-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+body * {
+  font-family: Barlow, sans-serif !important;
+}
 :root {
   font:
-    13px/1.5 Arial,
-    Helvetica,
+    16px/1.5 Barlow,
     sans-serif;
   color: #c9cec7;
   background: #191d1c;

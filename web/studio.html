@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Signal Study</title>
+    <link rel="icon" href="/web/icon.svg" />
+    <link rel="stylesheet" href="/web/studio.css" />
+    <script type="module" src="/web/studio.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <span class="eyebrow">STREAMING DSP</span>
+        <h1>Signal Study<span class="dot">.</span></h1>
+      </div>
+      <div class="machine">
+        <span>C++ / WEBASSEMBLY</span><strong id="machine-state">Loading core</strong>
+      </div>
+      <button id="show-evidence" class="quiet">Qualification</button><a href="/legacy">FFT lab</a>
+    </header>
+    <main>
+      <section class="instrument" aria-label="Audio analysis">
+        <div class="transport">
+          <div class="take-heading">
+            <span class="eyebrow">COMPLETE SOURCE UTTERANCE</span>
+            <h2 id="take-id">—</h2>
+            <p id="take-meta"></p>
+          </div>
+          <div class="listen">
+            <button id="listen-input" disabled>Listen input</button
+            ><button id="listen-output" disabled>Listen output</button
+            ><button id="stop-audio" aria-label="Stop audio" disabled>Stop</button
+            ><span>Playback −12 dB</span>
+          </div>
+        </div>
+        <div class="plot-heading">
+          <h3>Waveform</h3>
+          <span
+            ><i class="swatch input"></i>Input <i class="swatch output"></i>Output · full record /
+            fixed ±1 scale</span
+          >
+        </div>
+        <div class="plot waveform-wrap">
+          <canvas id="waveform" aria-label="Full input and processed output waveform"></canvas>
+        </div>
+        <div class="time-axis" id="time-axis"></div>
+        <div class="spectral-heading">
+          <h3>Spectrogram</h3>
+          <div role="group" aria-label="Spectrogram signal">
+            <button data-spectrum="input" aria-pressed="false">Input</button
+            ><button data-spectrum="output" aria-pressed="true">Output</button>
+          </div>
+          <span>512-point Hann / 128 hop</span>
+        </div>
+        <div class="spectrogram-wrap">
+          <div class="frequency-axis">
+            <span>8 kHz</span><span>6</span><span>4</span><span>2</span><span>0</span>
+          </div>
+          <canvas id="spectrogram" aria-label="Short-time amplitude spectrum"></canvas>
+          <div class="color-axis">
+            <span>0 dBFS</span>
+            <div></div>
+            <span>−90</span>
+          </div>
+        </div>
+        <div class="cursor-row">
+          <label for="cursor">Inspect time</label
+          ><input id="cursor" type="range" min="0" max="1000" value="0" /><output id="cursor-value"
+            >0.000 s</output
+          ><span id="spectrum-value">Run processing to inspect spectra</span>
+        </div>
+        <div class="plot-heading gain-heading">
+          <h3>Gain reduction</h3>
+          <span id="gain-summary">Compressor only · makeup excluded</span>
+        </div>
+        <div class="plot gain-wrap">
+          <canvas id="gain" aria-label="Compressor gain reduction over time"></canvas>
+        </div>
+        <div class="measurements">
+          <div><span>INPUT RMS</span><strong id="input-rms">—</strong></div>
+          <div><span>OUTPUT RMS</span><strong id="output-rms">—</strong></div>
+          <div><span>OUTPUT PEAK</span><strong id="output-peak">—</strong></div>
+          <div><span>CLAMPED SAMPLES</span><strong id="clamped">—</strong></div>
+        </div>
+      </section>
+      <aside class="controls">
+        <div class="control-title">
+          <h2>Processing</h2>
+          <button id="reset" class="quiet">Reset</button>
+        </div>
+        <form id="settings">
+          <fieldset>
+            <legend>Filter</legend>
+            <label
+              >High-pass <span>Hz · 0 bypass</span
+              ><input name="highpass" type="number" min="0" max="2000" step="1" value="80" /></label
+            ><label
+              >Notch <span>Hz · Q 20</span
+              ><select name="notch">
+                <option value="0">Bypass</option>
+                <option value="50">50 Hz</option>
+                <option value="60" selected>60 Hz</option>
+                <option value="120">120 Hz</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Compression</legend>
+            <label
+              >Threshold <span>dBFS</span
+              ><input
+                name="threshold_db"
+                type="number"
+                min="-48"
+                max="0"
+                step="1"
+                value="-24" /></label
+            ><label
+              >Ratio <span>:1</span
+              ><input name="ratio" type="number" min="1" max="12" step="0.5" value="4"
+            /></label>
+            <div class="paired">
+              <label
+                >Attack <span>ms</span
+                ><input
+                  name="attack_ms"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="8" /></label
+              ><label
+                >Release <span>ms</span
+                ><input name="release_ms" type="number" min="5" max="1000" step="1" value="180"
+              /></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Output</legend>
+            <label
+              >Makeup <span>dB</span
+              ><input name="makeup_db" type="number" min="0" max="18" step="1" value="6" /></label
+            ><label
+              >Sample ceiling <span>linear</span
+              ><input
+                name="ceiling"
+                type="number"
+                min="0.25"
+                max="1"
+                step="0.01"
+                value="0.98" /></label
+            ><label
+              >Block length <span>samples</span
+              ><select name="block">
+                <option>1</option>
+                <option>64</option>
+                <option selected>128</option>
+                <option>257</option>
+                <option>512</option>
+                <option>4096</option>
+              </select></label
+            >
+          </fieldset>
+          <button type="submit" id="run" disabled>Process audio</button
+          ><button type="button" id="cancel" disabled>Cancel</button>
+        </form>
+        <progress id="progress" max="1" value="0" aria-label="Processing progress"></progress>
+        <p id="status" role="status">Loading licensed source records.</p>
+        <div class="exports">
+          <h3>Export</h3>
+          <a id="download-input" aria-disabled="true">Input WAV</a
+          ><button id="download-output" disabled>Output WAV</button
+          ><button id="download-report" disabled>Analysis JSON</button>
+        </div>
+        <p class="technical-note">
+          Peak-envelope compression, no lookahead. Sample clamp is not a true-peak limiter.
+          Parameters apply to a new run with reset state.
+        </p>
+      </aside>
+      <section class="sources" aria-label="Licensed source takes">
+        <div class="source-title">
+          <h2>Source recordings</h2>
+          <span>Mini LibriSpeech · CC BY 4.0 · complete utterances</span>
+        </div>
+        <div id="takes"></div>
+        <details>
+          <summary>Transcript and source</summary>
+          <p id="transcript"></p>
+          <p>
+            LibriSpeech: Vassil Panayotov, with assistance from Daniel Povey; audiobook readings
+            from LibriVox.
+            <a href="https://www.openslr.org/31/" target="_blank" rel="noopener">Publisher</a> ·
+            <a href="/media/provenance.json" download>Source manifest</a>
+          </p>
+          <code id="source-hash"></code>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>16,000 Hz · mono PCM16 source</span
+      ><span>Offline engineering study · no clinical or embedded-device claim</span>
+    </footer>
+    <dialog id="evidence-dialog">
+      <div class="dialog-title">
+        <h2>Qualification</h2>
+        <button id="close-evidence">Close</button>
+      </div>
+      <div id="qualification"></div>
+      <p class="technical-note">
+        Independent corpus agreement is a numerical check, not a listening-quality or real-time
+        guarantee. Browser timings include adapter overhead; scheduled worker yields are included in
+        total duration.
+      </p>
+      <code id="wasm-hash"></code>
+    </dialog>
+  </body>
+</html>

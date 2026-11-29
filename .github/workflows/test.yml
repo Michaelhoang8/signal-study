@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-24.04]
         node: ['22', '24']
         include:
           - os: windows-latest
@@ -27,3 +27,47 @@ jobs:
       - run: node --test
       - run: npm run check
       - run: python -m unittest discover -s tests -v
+  native-and-wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements-verification.txt
+      - run: python scripts/fetch_toolchain.py
+      - run: python scripts/build.py --cxx g++
+      - run: runtime/build/test-dsp
+      - run: node --test
+      - run: node scripts/render_examples.mjs
+      - run: python scripts/verify_dsp.py
+      - run: python scripts/qualify_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-wasm-qualification
+          path: |
+            evidence/build.json
+            evidence/independent-reconciliation.json
+            evidence/native-qualification.json
+            web/dsp.wasm
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/verify_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-browser-evidence
+          path: runtime/browser

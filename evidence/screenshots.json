@@ -1,0 +1,62 @@
+{
+  "recorded_at": "2026-11-29T20:24:56.598720+00:00",
+  "capture": "Actual running loopback app captured through parent-agent CUA browser controls; original JPEG bytes, not mockups.",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/workbench.jpg",
+      "width": 1425,
+      "height": 1672,
+      "bytes": 199152,
+      "sha256": "2d4e062bc613b84c202b674d03668fc6a14948be2fa519d9d848addb821f30ad",
+      "description": "Actual completed licensed-speech processing, full input/output waveform, output spectrogram and compressor gain trace."
+    },
+    {
+      "file": "docs/screenshots/input-spectrum.jpg",
+      "width": 1425,
+      "height": 990,
+      "bytes": 120404,
+      "sha256": "61fea725ebaf07c7bb30ffbdd52e412db0ec8f05b338dde2e25ca71646adddd4",
+      "description": "Actual input spectrum with complete-window time/frequency inspection."
+    },
+    {
+      "file": "docs/screenshots/sample-clamp.jpg",
+      "width": 1425,
+      "height": 1672,
+      "bytes": 220197,
+      "sha256": "d96c901861d1d171266f54ab350fecb1b4d98d41420f192e940f3ca2f6dd69a6",
+      "description": "Actual high-makeup/low-ceiling run with a positive sample-clamp count."
+    },
+    {
+      "file": "docs/screenshots/cancelled.jpg",
+      "width": 1425,
+      "height": 990,
+      "bytes": 64587,
+      "sha256": "21b8591deebed2d07215c1236a3572a71637caf4acdd13655428a66528b0363b",
+      "description": "Actual one-sample-block worker cancellation, with processed playback/export disabled."
+    },
+    {
+      "file": "docs/screenshots/qualification.jpg",
+      "width": 1425,
+      "height": 990,
+      "bytes": 56103,
+      "sha256": "7ed09cab029980e2ffa22e864c38e5c9921683b4b123e6032598dbee102da9f2",
+      "description": "Actual qualification dialog showing corpus comparisons, fixed WASM memory and measured browser timings."
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "width": 375,
+      "height": 812,
+      "bytes": 41159,
+      "sha256": "aeaac1cc1d00ce957ca23f8bf9eb31776ac84ba87dfbbc6763e95afb76bff287",
+      "description": "Actual narrow-viewport workbench, using bundled Barlow and dark instrument surfaces."
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "width": 1265,
+      "height": 1002,
+      "bytes": 83487,
+      "sha256": "54ec58d0b6359db7d928d3d5d7a859610b9822a1334788ccceb701cb7b172cdc",
+      "description": "Preserved original FFT instrument using dark surfaces and bundled custom typography."
+    }
+  ]
+}

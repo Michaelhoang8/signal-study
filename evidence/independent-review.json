@@ -1,0 +1,55 @@
+{
+  "reviewer": "analytics_engineering peer agent",
+  "reviewed_utc": "2026-11-29T19:57:35.509700+00:00",
+  "scope": "Read-only numerical/API review; only this evidence record authored. No browser, model training or native rebuild.",
+  "native_test": {
+    "executed": "runtime/build/test-dsp.exe",
+    "passed": true,
+    "assertions": 16455
+  },
+  "node_tests": {
+    "executed": "node --test",
+    "passed": 18,
+    "failed": 0
+  },
+  "spectral_probes": {
+    "inputs": "Separate half-scale DC, Nyquist and bin 32 sine, 512 samples at 16 kHz",
+    "expected_db": -6.020599913279624,
+    "observed_db_each": -6.020599842071533,
+    "bins": 257,
+    "first_center_seconds": 0.016
+  },
+  "review_findings": [
+    {
+      "issue": "createProcessor read caller-owned config after its first await, so immediate mutation changed requested ratio 4 to 12.",
+      "status": "fixed and independently reproduced as corrected",
+      "correction": "Copy/validate configuration and capture ordered numeric values before compilation.",
+      "recheck": {
+        "requested_ratio": 4,
+        "caller_mutated_ratio": 12,
+        "actual_configured_ratio": 4
+      }
+    }
+  ],
+  "numerical_review": "Biquad coefficient normalization, peak-envelope attack/release recurrence, static gain law, largest-representable-float ceiling, block-state continuation and periodic-Hann one-sided amplitude scaling are coherent within the stated model. No new material numerical issue.",
+  "limits": "Did not independently rerun full SciPy corpus verifier or browser audio interaction. C++ caller buffer-capacity/non-overlap requirements are preconditions; snapshot validation bounds structure/configuration, not physical reachability of arbitrary crafted statistics.",
+  "source_sha256": {
+    "cpp/dsp.hpp": "4e9f3641ff2130289e8e283a1fc4d6a94d4a35218f0e0e44904c3544ea2a48ad",
+    "cpp/dsp.cpp": "c75dde982858e99669c22ed531e32b672f9c62d96221f3ed814c070245f0f0f6",
+    "web/dsp.js": "5666aa8163d6b16ed692842ad22a685ab2fc87ce5928a8654bc10fbe75dcfbce",
+    "web/analysis.js": "6761fb7d5536c47738a29d58727cc4b018b9879d95fb984f918f83ba11f70e1c",
+    "scripts/verify_dsp.py": "e7cf90ceb6ee4aa209b3c1a436bff53285325be1a3689f87b45fa3671e533799"
+  },
+  "formatting_refresh": {
+    "reviewed_utc": "2026-11-29T20:13:42.761265+00:00",
+    "scope": "C++ formatting-only source refresh reported by owner after clang-format. Read-only follow-up also reviewed the additive retained-PCM verification in scripts/verify_dsp.py: binds WASM, source and output hashes, then compares all decoded PCM samples against independently rounded/clipped SciPy reference output. Existing numerical tolerances and corpus loop are unchanged. The owner rebuilt/reconciled the unchanged WASM; this refresh does not claim another executed numerical or browser run by this reviewer.",
+    "prior_source_sha256": {
+      "cpp/dsp.hpp": "79cd54a69f6f4d2df85558e889164573a6e4b315731965c989cc509f86233a57",
+      "cpp/dsp.cpp": "7c7437bd2d62176fc743e37b492788d998fe803fc556c95ee6e7416a11658557",
+      "scripts/verify_dsp.py": "b84d374ebbbba81bf7fe6823703e69e859f1093e1ff18bbaec0e5a25969b736a"
+    },
+    "unchanged_wasm_sha256": "5da15f298e705d7d76656e963945cf0fcf33773fc774725ac1aac452aa06e915",
+    "retained_pcm_review": "Round-half-away from zero with signed-16 clipping and division by 32768 agrees with the documented encoder. Hash-bound source selection and full array equality check output length/samples; rate equality is explicit. No material finding in this additive check.",
+    "reviewed_additive_source_sha256": "e7cf90ceb6ee4aa209b3c1a436bff53285325be1a3689f87b45fa3671e533799"
+  }
+}

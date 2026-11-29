@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-11-29T20:05:16.503Z",
+  "wasm_sha256": "5da15f298e705d7d76656e963945cf0fcf33773fc774725ac1aac452aa06e915",
+  "config": {
+    "rate": 16000,
+    "highpass": 80,
+    "notch": 60,
+    "threshold_db": -24,
+    "ratio": 4,
+    "attack_ms": 8,
+    "release_ms": 180,
+    "makeup_db": 6,
+    "ceiling": 0.98
+  },
+  "block": 128,
+  "license": "CC BY 4.0, derived from credited LibriSpeech recordings",
+  "transformation": "Actual compiled C++ WebAssembly chain; PCM16 quantization. No normalization, playback gain, cropping or added noise.",
+  "files": [
+    {
+      "file": "media/processed/5694-64038-0002.wav",
+      "source": "media/5694-64038-0002.wav",
+      "source_sha256": "c9d4e970210d3bb3045908bb7f4e0781affdf27c4fb45d7e6672fa7912be67a5",
+      "sha256": "d6b750f7b334baa6b671bf9ae7abf61e689b587a816081e1a39ac8fcc840b50b",
+      "frames": 140320,
+      "metrics": {
+        "frames": 140320,
+        "clamped": 0,
+        "input_peak": 0.442718505859375,
+        "output_peak": 0.521858811378479,
+        "input_rms": 0.06683436292829385,
+        "output_rms": 0.07670932886071273,
+        "minimum_gain": 0.3541109602508151
+      }
+    },
+    {
+      "file": "media/processed/3000-15664-0002.wav",
+      "source": "media/3000-15664-0002.wav",
+      "source_sha256": "52b8ecdbd60b3dd9c7c7dab28ad4b75f2f2734f4110ddfb766eb5fda6ab722b3",
+      "sha256": "ec24795413e5018c20eff147ed19985c58a7d47de540c086fddbc38f221ca368",
+      "frames": 114720,
+      "metrics": {
+        "frames": 114720,
+        "clamped": 0,
+        "input_peak": 0.559417724609375,
+        "output_peak": 0.8667704463005066,
+        "input_rms": 0.059085196797237616,
+        "output_rms": 0.06731702249942348,
+        "minimum_gain": 0.35004735550112004
+      }
+    },
+    {
+      "file": "media/processed/7850-286674-0000.wav",
+      "source": "media/7850-286674-0000.wav",
+      "source_sha256": "ed40f6a823346bdbe7a61d33051cf69e54ffafa7ed5dac009653502bed9dba23",
+      "sha256": "16d363fa2c68f4e0decf0092a697c583516763ec3d67497c78d098da820c8ec1",
+      "frames": 135280,
+      "metrics": {
+        "frames": 135280,
+        "clamped": 0,
+        "input_peak": 0.692840576171875,
+        "output_peak": 0.7652696967124939,
+        "input_rms": 0.10061597559665465,
+        "output_rms": 0.07784227682030308,
+        "minimum_gain": 0.2226782921105025
+      }
+    },
+    {
+      "file": "media/processed/84-121550-0000.wav",
+      "source": "media/84-121550-0000.wav",
+      "source_sha256": "613dcecdd28649b089958a7432ac801546e4b7c7d86b2323fe5b52deb70b1ff3",
+      "sha256": "161469eb3f63ad60f82f1b31d8c14c0afcae45cab111398dcbb3a923cef9c6ff",
+      "frames": 134960,
+      "metrics": {
+        "frames": 134960,
+        "clamped": 0,
+        "input_peak": 0.4005126953125,
+        "output_peak": 0.5266047716140747,
+        "input_rms": 0.07107645763616599,
+        "output_rms": 0.07946702002381993,
+        "minimum_gain": 0.3216812229057115
+      }
+    }
+  ]
+}

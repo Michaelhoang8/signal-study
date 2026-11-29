@@ -1,0 +1,177 @@
+{
+  "verified_at": "2026-11-29T20:12:12.492232+00:00",
+  "passed": true,
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "native_tests": {
+    "passed": true,
+    "assertions": 16455,
+    "checks": [
+      "configuration_atomicity",
+      "block_atomicity",
+      "bounded_buffers_and_frames",
+      "random_partition_invariance",
+      "state_snapshot_resume",
+      "malformed_snapshot_atomicity",
+      "float_output_ceiling",
+      "no_cpp_new_in_process",
+      "in_place_bypass",
+      "reset_silence"
+    ]
+  },
+  "actual_cli_failure_cases": [
+    {
+      "case": "truncated",
+      "error": "Invalid RIFF envelope."
+    },
+    {
+      "case": "bad_riff_size",
+      "error": "Invalid RIFF envelope."
+    },
+    {
+      "case": "stereo",
+      "error": "Require one mono PCM16 format chunk."
+    },
+    {
+      "case": "wrong_byte_rate",
+      "error": "Invalid PCM sample rate/byte rate."
+    },
+    {
+      "case": "oversized_data",
+      "error": "Truncated chunk body/padding."
+    },
+    {
+      "case": "empty_data",
+      "error": "Require one bounded nonempty PCM data chunk."
+    },
+    {
+      "case": "invalid_block",
+      "error": "Invalid block length."
+    },
+    {
+      "case": "invalid_parameter",
+      "error": "Configuration outside DSP bounds."
+    }
+  ],
+  "generated_response_cases": [
+    {
+      "generated_tone_hz": 60,
+      "measured_amplitude_ratio": 3.4845866846665905e-10,
+      "transfer_function_ratio": 1.9660947252869255e-12,
+      "absolute_error": 3.464925737413721e-10
+    },
+    {
+      "generated_tone_hz": 80,
+      "measured_amplitude_ratio": 0.704524135268021,
+      "transfer_function_ratio": 0.7045241322170434,
+      "absolute_error": 3.0509776927090115e-09
+    },
+    {
+      "generated_tone_hz": 250,
+      "measured_amplitude_ratio": 0.9947323624421183,
+      "transfer_function_ratio": 0.9947323642653259,
+      "absolute_error": 1.8232075849056173e-09
+    },
+    {
+      "generated_tone_hz": 1000,
+      "measured_amplitude_ratio": 0.9999761355987817,
+      "transfer_function_ratio": 0.999976133408469,
+      "absolute_error": 2.1903127089828445e-09
+    },
+    {
+      "generated_tone_hz": 4000,
+      "measured_amplitude_ratio": 0.9999997800058733,
+      "transfer_function_ratio": 0.9999997959963238,
+      "absolute_error": 1.5990450519254296e-08
+    }
+  ],
+  "impulse_tail_absolute_maximum": 4.086269456138325e-08,
+  "timing": {
+    "source": "5694-64038-0002.wav",
+    "block_samples": 128,
+    "block_audio_ms": 8,
+    "calls": 13152,
+    "median_us": 2.5,
+    "p99_us": 3.9,
+    "maximum_us": 713.5,
+    "runs": [
+      {
+        "run": 0,
+        "first_call_us": 0.8,
+        "median_call_us": 2.5,
+        "calls": 1096
+      },
+      {
+        "run": 1,
+        "first_call_us": 0.9,
+        "median_call_us": 2.5,
+        "calls": 1096
+      },
+      {
+        "run": 2,
+        "first_call_us": 1.2,
+        "median_call_us": 2.5,
+        "calls": 1096
+      },
+      {
+        "run": 3,
+        "first_call_us": 0.8,
+        "median_call_us": 2.6,
+        "calls": 1096
+      },
+      {
+        "run": 4,
+        "first_call_us": 0.9,
+        "median_call_us": 2.6,
+        "calls": 1096
+      },
+      {
+        "run": 5,
+        "first_call_us": 0.9,
+        "median_call_us": 2.5,
+        "calls": 1096
+      },
+      {
+        "run": 6,
+        "first_call_us": 0.9,
+        "median_call_us": 2.5,
+        "calls": 1096
+      },
+      {
+        "run": 7,
+        "first_call_us": 0.9,
+        "median_call_us": 3.0,
+        "calls": 1096
+      },
+      {
+        "run": 8,
+        "first_call_us": 0.9,
+        "median_call_us": 3.0,
+        "calls": 1096
+      },
+      {
+        "run": 9,
+        "first_call_us": 0.9,
+        "median_call_us": 2.6,
+        "calls": 1096
+      },
+      {
+        "run": 10,
+        "first_call_us": 0.9,
+        "median_call_us": 2.5,
+        "calls": 1096
+      },
+      {
+        "run": 11,
+        "first_call_us": 1.6,
+        "median_call_us": 3.1,
+        "calls": 1096
+      }
+    ],
+    "scope": "Actual steady_clock wall duration surrounding the C++ process call on this host,12 independent CLI executions; short terminal blocks excluded. Includes scheduler noise. Host caches may be warm; no embedded/real-time deadline guarantee."
+  },
+  "build_sha256": "c95ebadbb3394728fdc0424fc6d8d17e297e66fdee6b667fa82169b270524964",
+  "limits": "Generated impulse/tones are deterministic fixtures, separate from licensed speech. No C++ new/new[] assertion does not instrument all allocations inside platform libraries."
+}

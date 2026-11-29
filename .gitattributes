@@ -1,0 +1,22 @@
+* text=auto
+*.py text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.wasm -text
+*.flac -text
+*.wav -text
+*.ttf -text
+*.jpg -text
+*.png -text
+media/source/** -text
+media/CC-BY-4.0.txt -text -whitespace
+web/fonts/OFL-*.txt -text -whitespace
+third_party/** -text -whitespace

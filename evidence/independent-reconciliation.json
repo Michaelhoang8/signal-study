@@ -1,0 +1,205 @@
+{
+  "verified_at": "2026-11-29T20:12:11.643366+00:00",
+  "wasm_sha256": "5da15f298e705d7d76656e963945cf0fcf33773fc774725ac1aac452aa06e915",
+  "passed": true,
+  "independence": "SciPy SOS filtering and independently written NumPy/Python coefficient/envelope recurrence. No project modules imported.",
+  "compared_samples": 1575840,
+  "retained_processed_wavs_independently_checked": 4,
+  "corpus_cases": [
+    {
+      "take": "5694-64038-0002",
+      "preset": "speech",
+      "frames": 140320,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.07670932886071273
+    },
+    {
+      "take": "5694-64038-0002",
+      "preset": "bypass",
+      "frames": 140320,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.06683436292829385
+    },
+    {
+      "take": "5694-64038-0002",
+      "preset": "clamp_stress",
+      "frames": 140320,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 40340,
+      "output_rms": 0.2575869419921342
+    },
+    {
+      "take": "3000-15664-0002",
+      "preset": "speech",
+      "frames": 114720,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.06731702249942348
+    },
+    {
+      "take": "3000-15664-0002",
+      "preset": "bypass",
+      "frames": 114720,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.059085196797237616
+    },
+    {
+      "take": "3000-15664-0002",
+      "preset": "clamp_stress",
+      "frames": 114720,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 21100,
+      "output_rms": 0.2137301597436817
+    },
+    {
+      "take": "7850-286674-0000",
+      "preset": "speech",
+      "frames": 135280,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.07784227682030308
+    },
+    {
+      "take": "7850-286674-0000",
+      "preset": "bypass",
+      "frames": 135280,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.10061597559665465
+    },
+    {
+      "take": "7850-286674-0000",
+      "preset": "clamp_stress",
+      "frames": 135280,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 38067,
+      "output_rms": 0.23590216110527146
+    },
+    {
+      "take": "84-121550-0000",
+      "preset": "speech",
+      "frames": 134960,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.07946702002381993
+    },
+    {
+      "take": "84-121550-0000",
+      "preset": "bypass",
+      "frames": 134960,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 0,
+      "output_rms": 0.07107645763616599
+    },
+    {
+      "take": "84-121550-0000",
+      "preset": "clamp_stress",
+      "frames": 134960,
+      "errors": {
+        "native_vs_reference": 0.0,
+        "wasm_vs_native": 0.0,
+        "gain_vs_reference": 0.0,
+        "wasm_gain_vs_native": 0.0
+      },
+      "clamped": 45096,
+      "output_rms": 0.26643987442364986
+    }
+  ],
+  "block_partition_checks": [
+    {
+      "engine": "native",
+      "block": 1,
+      "exact_output_gain_and_metrics": true
+    },
+    {
+      "engine": "native",
+      "block": 257,
+      "exact_output_gain_and_metrics": true
+    },
+    {
+      "engine": "native",
+      "block": 4096,
+      "exact_output_gain_and_metrics": true
+    },
+    {
+      "engine": "wasm",
+      "block": 1,
+      "exact_output_gain_and_metrics": true
+    },
+    {
+      "engine": "wasm",
+      "block": 257,
+      "exact_output_gain_and_metrics": true
+    },
+    {
+      "engine": "wasm",
+      "block": 4096,
+      "exact_output_gain_and_metrics": true
+    }
+  ],
+  "sample_tolerance": 2e-07,
+  "metric_tolerance": 2e-09,
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "limits": "Offline sampled audio and host execution, not listening quality, real-time deadlines, clinical benefit or embedded hardware qualification."
+}

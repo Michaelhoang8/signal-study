@@ -1,0 +1,52 @@
+{
+  "validated_on": "2026-11-29",
+  "local_environment": "Windows 11, AMD Ryzen 5 7600X, Python 3.13, Node 24.20.0, native LLVM-MinGW clang 23.1.6; WASI SDK 34 clang 23.1.0-rc3",
+  "executed": [
+    {
+      "command": "runtime/build/test-dsp.exe",
+      "passed": true,
+      "assertions": 16455,
+      "scope": "Native bounds, atomic rejection, exact partitions/state continuation, clamp rounding, reset and guarded C++ allocation operators"
+    },
+    {
+      "command": "node --test",
+      "passed": true,
+      "tests": 18,
+      "scope": "Ten preserved FFT tests and eight actual WASM/parser/spectral/ownership checks"
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "passed": true,
+      "tests": 1,
+      "scope": "Actual loopback HTTP allowlist, Host and HEAD boundary"
+    },
+    {
+      "command": "npm run check",
+      "passed": true,
+      "scope": "Legacy and new JavaScript syntax"
+    },
+    {
+      "command": "python scripts/verify_dsp.py",
+      "passed": true,
+      "scope": "12 real corpus cases, 1,575,840 sample positions, six exact full-record partition checks and four exact independently quantized retained output WAVs",
+      "report": "evidence/independent-reconciliation.json"
+    },
+    {
+      "command": "python scripts/qualify_native.py",
+      "passed": true,
+      "scope": "Eight actual CLI rejection cases, five generated tone responses, impulse tail and 13,152 timed native process calls",
+      "report": "evidence/native-qualification.json"
+    },
+    {
+      "command": "node scripts/render_examples.mjs",
+      "passed": true,
+      "scope": "Four actual processed audio examples with source/core/configuration/output bindings",
+      "report": "media/processed/manifest.json"
+    }
+  ],
+  "peer_review": "evidence/independent-review.json",
+  "browser_status": "Passed parent CUA desktop/mobile workflows with seven actual JPEG screenshots and exact-byte verified WAV/report downloads; see evidence/browser-review.json. No local Playwright or audio-listening claim.",
+  "ci_status": "Authored, not yet executed for this rebuild. Linux/Windows core checks, Linux native/WASM build and independent qualification, Chromium downloads/screenshots/WebM with Playwright 1.58 on Ubuntu 24.04.",
+  "limits": "Numerical and bounded local software qualification; no clinical benefit, subjective listening-quality assessment, low-power hardware measurement or real-time certification.",
+  "browser_review": "evidence/browser-review.json"
+}

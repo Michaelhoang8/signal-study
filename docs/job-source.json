@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-11-29",
+  "employer": "Sonova",
+  "title": "Embedded Software Developer DSP Applications (Hybrid)",
+  "location": "Kitchener, Ontario, Canada",
+  "url": "https://jobs.sonova.com/job/Kitchener-%28ON%29-Embedded-Software-Developer-DSP-Applications-%28Hybrid%29-ON/1456633233/jobs.sonova.com",
+  "listing_date": "2026-11-11",
+  "date_source": "https://jobs.sonova.com/go/All-Jobs/4577301/225/?q=&sortColumn=sort_location&sortDirection=desc",
+  "status": "Official responsibilities and Apply now link rendered; employer listing independently displays date.",
+  "experience": "Three or more years of professional and/or postgraduate academic embedded real-time DSP experience; stretch reference.",
+  "summary": "Develop, analyze, optimize and verify real-time DSP applications, collaborate on algorithms and product verification, and maintain development tools. C/C++, Python and MATLAB/Simulink are specified; low-power audio experience is preferred.",
+  "project_choices": ["Bounded C++ streaming audio state machine", "Native and WebAssembly numerical parity", "Independent Python verification and reproducible build tooling", "Inspectable waveform, spectrogram and measured host timing evidence"],
+  "not_claimed": ["Sonova employment or employer data", "Hearing benefit or clinical validation", "Embedded-board deployment or ultra-low-power measurements", "Formal real-time deadlines", "MATLAB/Simulink execution"]
+}
