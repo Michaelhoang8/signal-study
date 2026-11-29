@@ -46,7 +46,7 @@
   ],
   "peer_review": "evidence/independent-review.json",
   "browser_status": "Passed parent CUA desktop/mobile workflows with seven actual JPEG screenshots and exact-byte verified WAV/report downloads; see evidence/browser-review.json. No local Playwright or audio-listening claim.",
-  "ci_status": "Authored, not yet executed for this rebuild. Linux/Windows core checks, Linux native/WASM build and independent qualification, Chromium downloads/screenshots/WebM with Playwright 1.58 on Ubuntu 24.04.",
+  "ci_status": "Successful Ubuntu/Windows core, native/WASM qualification and actual Chromium checks at commit8a8a6e750830b2528f04f04b46064b9900df62a3; see evidence/browser-ci.json and evidence/recording.json.",
   "limits": "Numerical and bounded local software qualification; no clinical benefit, subjective listening-quality assessment, low-power hardware measurement or real-time certification.",
   "browser_review": "evidence/browser-review.json"
 }

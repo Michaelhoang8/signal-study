@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-11-29T20:27:01.052573+00:00",
+  "passed": true,
+  "checks": [
+    "spectrogram_does_not_overlap_time_cursor_or_gain",
+    "actual_licensed_audio_processed_by_compiled_core_dark_custom_font",
+    "actual_input_spectrum_and_frame_cursor",
+    "actual_input_output_and_report_downloads_hash_and_pcm_shape_match",
+    "parameter_edits_invalidate_output_then_actual_clamp_count_is_positive",
+    "real_worker_cancel_cannot_publish_or_export_stale_output",
+    "reset_and_reprocess_recover_and_show_actual_qualification",
+    "newest_source_selection_owns_result",
+    "390px_no_document_overflow",
+    "390px_spectrogram_track_contains_canvas",
+    "768px_no_document_overflow",
+    "768px_spectrogram_track_contains_canvas",
+    "1440px_no_document_overflow",
+    "1440px_spectrogram_track_contains_canvas",
+    "preserved_fft_route_is_dark_with_custom_font"
+  ],
+  "page_errors": [],
+  "scope": "Actual Chromium execution and viewport emulation; no microphone or automatic audio playback; real PCM/report downloads. Not physical-device or subjective listening verification."
+}

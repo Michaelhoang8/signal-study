@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T20:24:56.629055+00:00",
+  "generated_at": "2026-11-29T20:28:32.762044+00:00",
   "scope": "Retained source, licensed media/fonts/notices, compiled WASM, docs and evidence; excludes this inventory and ignored SDK/native/runtime caches. Text uses canonical LF except exact publisher sources/licenses.",
   "files": [
     {
       "file": ".gitattributes",
-      "bytes": 414,
-      "sha256": "7d87580abf9aa8c33c53a9e23f9d1fbb54a4fbc86eb7c5d4b09dc4b5384a4f92",
+      "bytes": 427,
+      "sha256": "48a4ec9a084eb9312843b15bdad16eb8a06c703eb6b6d512b71918394a0ec35f",
       "hash_mode": "canonical-lf"
     },
     {
@@ -105,6 +105,12 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "docs/recordings/workflow.webm",
+      "bytes": 1002685,
+      "sha256": "276d80a534920819f229e76f1b97be604c0c693a9d92909bf5737b905db6281f",
+      "hash_mode": "exact-bytes"
+    },
+    {
       "file": "docs/RUNBOOK.md",
       "bytes": 4370,
       "sha256": "d0eba259c24c87193ad19bd54a44fb390576f9dada4b4425b30a6a937f0ce88c",
@@ -165,6 +171,12 @@
       "hash_mode": "exact-bytes"
     },
     {
+      "file": "evidence/browser-ci.json",
+      "bytes": 1099,
+      "sha256": "d6d532aa07724742399de4ef26451fabffa7a89d2304cb65ad0fe93dec675b36",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "evidence/browser-processed.wav",
       "bytes": 280684,
       "sha256": "d6b750f7b334baa6b671bf9ae7abf61e689b587a816081e1a39ac8fcc840b50b",
@@ -207,15 +219,21 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "evidence/recording.json",
+      "bytes": 577,
+      "sha256": "b4e75577d688d0cc0408c2ccde5b599f3794b74093c7554821c40fc66bb9d3bb",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "evidence/screenshots.json",
       "bytes": 2464,
-      "sha256": "a13ae820b10125fabfe266d56bc4bea90b61306c01f89b6dafe7ae18d17edd68",
+      "sha256": "0b06ec091260d8db317f31899dd8cc368edbacb28b8415fb40aba010f1028829",
       "hash_mode": "canonical-lf"
     },
     {
       "file": "evidence/validation.json",
-      "bytes": 2503,
-      "sha256": "850ffda9f7a1be5199bc19bcc9e50616ca1b4a55d689999c2c80f41a9c2635e2",
+      "bytes": 2496,
+      "sha256": "ffa4e31526f8516e98d39682598fc105ee2162db903def8003c022a9c185ed08",
       "hash_mode": "canonical-lf"
     },
     {
@@ -352,8 +370,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 7320,
-      "sha256": "4291bce61083659b7e160a6b0f3fca8f1ac299be4da74c2e60fb5bd0163a8873",
+      "bytes": 7773,
+      "sha256": "d99c0bbeb5d08f1ca24edfb3973a83291237f2b25c6d60649a5a547523f3ec8d",
       "hash_mode": "canonical-lf"
     },
     {

@@ -1,0 +1,11 @@
+{
+  "file": "docs/recordings/workflow.webm",
+  "sha256": "276d80a534920819f229e76f1b97be604c0c693a9d92909bf5737b905db6281f",
+  "bytes": 1002685,
+  "capture": "Unedited automated Chromium CI recording, not a human work log or mockup. No microphone, autoplay, narration or listening assessment.",
+  "source_commit": "8a8a6e750830b2528f04f04b46064b9900df62a3",
+  "run": "https://github.com/Michaelhoang8/signal-study/actions/runs/46306505324",
+  "artifact": "actual-browser-evidence",
+  "recorded_at": "2026-11-29T20:27:01.052573+00:00",
+  "results": "evidence/browser-ci.json"
+}

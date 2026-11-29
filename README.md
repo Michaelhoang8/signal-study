@@ -20,6 +20,8 @@ Open <http://127.0.0.1:8902>. Python serves an explicit local asset list; the ch
 
 [Qualification](docs/screenshots/qualification.jpg) · [Cancellation](docs/screenshots/cancelled.jpg) · [Mobile](docs/screenshots/mobile.jpg) · [Retained FFT lab](docs/screenshots/legacy.jpg). Screenshots come from the running app, not generated mockups.
 
+[Watch the actual workflow recording](docs/recordings/workflow.webm). This unedited automated Chromium demonstration comes from the [successful CI run](https://github.com/Michaelhoang8/signal-study/actions/runs/46306505324), including real processing, downloads, cancellation and responsive checks. [Capture provenance](evidence/recording.json) · [15 executed browser checks](evidence/browser-ci.json). No narration or listening assessment was added.
+
 - Four complete, licensed **Mini LibriSpeech** utterances: 525,280 samples / 32.83 seconds, mono 16 kHz PCM16.
 - Stateful high-pass and notch filters, a defined peak-envelope compressor, makeup gain and counted sample clamp.
 - Source/configuration/WASM/output hashes in actual downloadable reports; stale results cannot be played or exported after edits/cancellation.
