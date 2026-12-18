@@ -75,18 +75,6 @@
       "hash_mode": "canonical-lf"
     },
     {
-      "file": "docs/INTERVIEW.md",
-      "bytes": 3202,
-      "sha256": "1039a0d1e298a91a79d0a92955a0bac39d352bf2e7a113ab36e6f5a52ebeaec6",
-      "hash_mode": "canonical-lf"
-    },
-    {
-      "file": "docs/job-source.json",
-      "bytes": 1442,
-      "sha256": "107dac808c34a4f929508acdf2a2b1d7de5489fb724484fa51e7199f243c954d",
-      "hash_mode": "canonical-lf"
-    },
-    {
       "file": "docs/LEGACY.md",
       "bytes": 6920,
       "sha256": "23eea54ce309a67c7ebb28b490c39089d1b383318563af8f8daee6f24598d6a6",

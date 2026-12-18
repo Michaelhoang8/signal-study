@@ -74,10 +74,8 @@ CI is configured for Linux/Windows JavaScript and HTTP checks, a fresh Linux nat
 
 The [actual browser review](evidence/browser-review.json) covers desktop/mobile layout, source selection, spectrum inspection, clipping, cancellation and downloads. The downloaded WAV exactly matches the independently checked default output. Browser timer quantization produces a median of 0 ms for short calls; this does not mean processing is instantaneous. No subjective listening assessment or local video recording is claimed.
 
-## Method, role reference and limits
+## Method and limits
 
-The live [Sonova Embedded Software Developer DSP Applications role, Kitchener hybrid](https://jobs.sonova.com/job/Kitchener-%28ON%29-Embedded-Software-Developer-DSP-Applications-%28Hybrid%29-ON/1456633233/jobs.sonova.com), listed November 11, 2026 and verified November 29, informed the C/C++ DSP implementation, verification and tooling focus. It asks at least three years of relevant professional/postgraduate experience and is a stretch reference. [Exact source mapping](docs/job-source.json).
-
-This is an offline engineering study. It does not claim clinical benefit, hearing-device deployment, subjective speech enhancement, MATLAB/Simulink execution, true-peak limiting or formal timing guarantees. The compressor follows a defined peak envelope; the spectrogram reports one-sided **amplitude**, not PSD. [Mathematics and conventions](docs/METHOD.md) · [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [Interview walkthrough](docs/INTERVIEW.md).
+This is an offline engineering study. It does not claim clinical benefit, hearing-device deployment, subjective speech enhancement, MATLAB/Simulink execution, true-peak limiting or formal timing guarantees. The compressor follows a defined peak envelope; the spectrogram reports one-sided **amplitude**, not PSD. [Mathematics and conventions](docs/METHOD.md) · [Architecture and trust boundaries](docs/ARCHITECTURE.md).
 
 Original code is [MIT](LICENSE). Speech and derived recordings retain [CC BY 4.0](media/CC-BY-4.0.txt), attributed to LibriSpeech's creators and LibriVox. [Original FLAC/transcript and transformation provenance](media/provenance.json), [linked-runtime notices](third_party/sources.json), [font licenses](web/fonts/sources.json), and [complete provenance](docs/PROVENANCE.md) are included. Existing repository history is preserved; it has not been backdated.
