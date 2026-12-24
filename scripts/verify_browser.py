@@ -1,4 +1,4 @@
-"""CI-only actual Chromium regression/capture; local UI review uses CUA."""
+"""CI-only actual Chromium regression/capture; local UI review uses a browser."""
 
 import hashlib
 import json

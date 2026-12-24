@@ -70,7 +70,7 @@ python scripts/qualify_native.py
 
 On Windows, pass a suitable clang++/MinGW executable and use `runtime/build/test-dsp.exe`. The pinned SDK is installed only into ignored `.runtime`; core processing uses one readable C++ implementation, not a JavaScript reimplementation. [Full runbook](docs/RUNBOOK.md).
 
-CI is configured for Linux/Windows JavaScript and HTTP checks, a fresh Linux native/WASM build and independent qualification, and Chromium execution with actual downloads/screenshots/WebM recording using Playwright 1.58 on Ubuntu 24.04. Local CUA review and hosted CI execution are distinct evidence sources.
+CI is configured for Linux/Windows JavaScript and HTTP checks, a fresh Linux native/WASM build and independent qualification, and Chromium execution with actual downloads/screenshots/WebM recording using Playwright 1.58 on Ubuntu 24.04. Local browser review and hosted CI execution are distinct evidence sources.
 
 The [actual browser review](evidence/browser-review.json) covers desktop/mobile layout, source selection, spectrum inspection, clipping, cancellation and downloads. The downloaded WAV exactly matches the independently checked default output. Browser timer quantization produces a median of 0 ms for short calls; this does not mean processing is instantaneous. No subjective listening assessment or local video recording is claimed.
 

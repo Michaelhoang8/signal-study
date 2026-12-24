@@ -40,7 +40,7 @@ Source rehydration is optional because the selected originals and decoded WAVs a
 
 ## CI and failures
 
-Core JavaScript/HTTP checks run on Linux and Windows. A Linux job downloads the pinned SDK, builds native/WASM, executes the native tests, and reruns independent qualification. A separate Chromium job pins Playwright 1.58 and Ubuntu24.04, saves actual input/output/report downloads and screenshots, and records WebM. Local interactive UI review uses CUA; no local automated-browser execution is claimed.
+Core JavaScript/HTTP checks run on Linux and Windows. A Linux job downloads the pinned SDK, builds native/WASM, executes the native tests, and reruns independent qualification. A separate Chromium job pins Playwright 1.58 and Ubuntu24.04, saves actual input/output/report downloads and screenshots, and records WebM. Local interactive UI review uses a browser; no local automated-browser execution is claimed.
 
 | Condition | Response |
 | --- | --- |

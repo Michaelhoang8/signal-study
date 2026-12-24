@@ -1,4 +1,4 @@
-"""Hash actual retained screenshots and source files after parent CUA capture."""
+"""Hash actual retained screenshots and source files after browser capture."""
 
 import hashlib
 import json
@@ -58,7 +58,7 @@ def main():
         ROOT / "evidence/screenshots.json",
         {
             "recorded_at": datetime.now(timezone.utc).isoformat(),
-            "capture": "Actual running loopback app captured through parent-agent CUA browser controls; original JPEG bytes, not mockups.",
+            "capture": "Actual running loopback app captured in a local browser; original JPEG bytes, not mockups.",
             "screenshots": screenshots,
         },
     )

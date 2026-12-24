@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-11-29T20:24:37.004384+00:00",
-  "method": "Parent-agent actual CUA interaction with running app; downloaded bytes independently verified with Python hashlib/wave. No local Playwright execution.",
+  "method": "Browser interaction with running app; downloaded bytes independently verified with Python hashlib/wave. No local Playwright execution.",
   "observations": {
     "default_source": "5694-64038-0002",
     "default_frames": 140320,
