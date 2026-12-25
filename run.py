@@ -19,12 +19,12 @@ for name in ["studio.js", "dsp.js", "analysis.js", "worker.js"]:
 ASSETS["/web/studio.css"] = ("web/studio.css", "text/css")
 ASSETS["/web/dsp.wasm"] = ("web/dsp.wasm", "application/wasm")
 ASSETS["/web/icon.svg"] = ("web/icon.svg", "image/svg+xml")
-for name in [
-    "Barlow-Regular.ttf",
-    "Barlow-SemiBold.ttf",
-    "BarlowCondensed-SemiBold.ttf",
-]:
-    ASSETS["/web/fonts/" + name] = ("web/fonts/" + name, "font/ttf")
+for name in ["Shrikhand.woff2", "Outfit.woff2"]:
+    ASSETS["/web/fonts/" + name] = ("tapes/page/" + name, "font/woff2")
+ASSETS["/tapes/"] = ("tapes/index.html", "text/html")
+SAME_ORIGIN = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; worker-src 'self'; connect-src "
+# The tape rescue is one closed file: its own script, fonts and sounds, and no way to talk to anything.
+ONE_FILE = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; frame-ancestors 'none'"
 for name in ["build.json", "independent-reconciliation.json"]:
     ASSETS["/evidence/" + name] = ("evidence/" + name, "application/json")
 ASSETS["/media/provenance.json"] = ("media/provenance.json", "application/json")
@@ -79,8 +79,9 @@ class Handler(BaseHTTPRequestHandler):
         ]
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; worker-src 'self'; connect-src "
-            + ("'none'" if legacy else "'self'"),
+            ONE_FILE
+            if urlsplit(self.path).path == "/tapes/"
+            else SAME_ORIGIN + ("'none'" if legacy else "'self'"),
         )
         self.end_headers()
         if self.command != "HEAD":

@@ -1,32 +1,25 @@
 @font-face {
-  font-family: Barlow;
-  src: url('/web/fonts/Barlow-Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: "Show";
+  src: url("/web/fonts/Shrikhand.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: Barlow;
-  src: url('/web/fonts/Barlow-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/web/fonts/BarlowCondensed-SemiBold.ttf') format('truetype');
-  font-weight: 600;
+  font-family: "Text";
+  src: url("/web/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #171b1a;
-  --panel: #1d2221;
-  --ink: #eef1e9;
-  --muted: #a9b4aa;
-  --line: #3b4540;
-  --accent: #ff856c;
-  --mint: #bad8a9;
-  font-family: Barlow, sans-serif;
-  font-size: 16px;
+  color-scheme: light;
+  --bg: #fff3d6;
+  --panel: #fff3d6;
+  --ink: #4a2410;
+  --muted: #6b3f20;
+  --line: #f3dfae;
+  --accent: #c4441c;
+  --mint: #146b6b;
+  font-family: Text, sans-serif;
+  font-size: 18.5px;
   background: var(--bg);
   color: var(--ink);
 }
@@ -73,7 +66,7 @@ button {
   border-radius: 3px;
 }
 button:hover:not(:disabled) {
-  background: #303a34;
+  background: #f3dfae;
   border-color: var(--muted);
 }
 button:disabled,
@@ -104,29 +97,29 @@ p {
   margin: 0;
 }
 h1 {
-  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-family: ui-monospace, Consolas, monospace Condensed', ui-monospace, Consolas, monospace, sans-serif;
   font-weight: 600;
   font-size: 48px;
   line-height: 1.1;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
 }
 .dot {
   color: var(--accent);
 }
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .machine {
   margin-left: auto;
   display: grid;
   gap: 5px;
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: 15px;
+  letter-spacing: 0;
 }
 .machine strong {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--mint);
   font-weight: 400;
   letter-spacing: 0;
@@ -135,7 +128,7 @@ h1 {
   border-color: transparent;
 }
 .masthead > a {
-  font-size: 14px;
+  font-size: 16.8px;
   white-space: nowrap;
 }
 main {
@@ -156,14 +149,14 @@ main {
   margin-bottom: 30px;
 }
 .take-heading h2 {
-  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-family: ui-monospace, Consolas, monospace Condensed', ui-monospace, Consolas, monospace, sans-serif;
   font-size: 30px;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0;
   margin-top: 4px;
 }
 .take-heading p {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -174,17 +167,17 @@ main {
   gap: 6px;
 }
 .listen button {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .listen span {
   flex-basis: 100%;
   text-align: right;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   padding-top: 3px;
 }
 h3 {
-  font-size: 14px;
+  font-size: 16.8px;
   font-weight: 600;
 }
 .plot-heading,
@@ -197,7 +190,7 @@ h3 {
 }
 .plot-heading span,
 .spectral-heading > span {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .swatch {
@@ -213,8 +206,8 @@ h3 {
   background: var(--accent);
 }
 .plot {
-  background: #131715;
-  border: 1px solid #303b34;
+  background: #fff3d6;
+  border: 1px solid #f3dfae;
   position: relative;
 }
 .plot canvas {
@@ -228,7 +221,7 @@ h3 {
 .time-axis {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin: 6px 0 25px;
 }
@@ -242,12 +235,12 @@ h3 {
 }
 .spectral-heading button {
   padding: 5px 13px;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .spectral-heading button[aria-pressed='true'] {
   background: var(--mint);
   border-color: var(--mint);
-  color: #172018;
+  color: #fff3d6;
 }
 .spectrogram-wrap {
   height: 268px;
@@ -261,7 +254,7 @@ h3 {
   display: block;
   width: 100%;
   height: 100%;
-  background: #111613;
+  background: #fff3d6;
   min-width: 0;
   min-height: 0;
   cursor: crosshair;
@@ -272,31 +265,31 @@ h3 {
   justify-content: space-between;
   text-align: right;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 .color-axis {
   display: flex;
   flex-direction: column;
   align-items: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   gap: 7px;
 }
 .color-axis > div {
   width: 9px;
   flex: 1;
-  background: linear-gradient(#fff6c7, #ffb27d, #e65a50, #6d3a58, #1b2826, #101513);
+  background: linear-gradient(#c4441c, #c4441c, #c4441c, #a9793f, #fff3d6, #fff3d6);
 }
 .cursor-row {
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin: 12px 0 24px;
 }
 .cursor-row label {
-  font-size: 14px;
+  font-size: 16.8px;
   white-space: nowrap;
 }
 .cursor-row input {
@@ -331,12 +324,12 @@ h3 {
   gap: 5px;
 }
 .measurements span {
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .measurements strong {
-  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-family: ui-monospace, Consolas, monospace Condensed', ui-monospace, Consolas, monospace, sans-serif;
   font-size: 27px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -357,7 +350,7 @@ h3 {
   font-weight: 600;
 }
 .control-title button {
-  font-size: 14px;
+  font-size: 16.8px;
   padding-right: 0;
 }
 fieldset {
@@ -368,9 +361,9 @@ fieldset {
   min-width: 0;
 }
 legend {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
   padding-right: 10px;
   color: var(--muted);
 }
@@ -378,11 +371,11 @@ fieldset label {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px;
-  font-size: 14px;
+  font-size: 16.8px;
   margin-bottom: 14px;
 }
 fieldset label > span {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   align-self: center;
 }
@@ -392,10 +385,10 @@ select {
   grid-column: 1/-1;
   border: 1px solid var(--line);
   color: var(--ink);
-  background: #151b17;
+  background: #fff3d6;
   border-radius: 3px;
   padding: 8px 10px;
-  font-size: 16px;
+  font-size: 18.5px;
   font-variant-numeric: tabular-nums;
   min-width: 0;
 }
@@ -409,18 +402,18 @@ select {
 #run {
   width: 100%;
   background: var(--accent);
-  color: #231b17;
+  color: #fff3d6;
   font-weight: 600;
   border-color: var(--accent);
   padding: 12px;
 }
 #run:hover {
-  background: #ffac91;
+  background: #c4441c;
 }
 #cancel {
   width: 100%;
   margin-top: 7px;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 progress {
   width: 100%;
@@ -429,7 +422,7 @@ progress {
   margin-top: 14px;
 }
 #status {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
   line-height: 1.4;
   min-height: 60px;
@@ -447,7 +440,7 @@ progress {
 .exports a,
 .exports button {
   text-align: left;
-  font-size: 14px;
+  font-size: 16.8px;
   padding: 8px 0;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -455,7 +448,7 @@ progress {
   color: var(--mint);
 }
 .technical-note {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--muted);
   margin-top: 18px;
@@ -473,12 +466,12 @@ progress {
   margin-bottom: 16px;
 }
 .source-title h2 {
-  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-family: ui-monospace, Consolas, monospace Condensed', ui-monospace, Consolas, monospace, sans-serif;
   font-size: 25px;
   font-weight: 600;
 }
 .source-title span {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
 }
 #takes {
@@ -491,40 +484,40 @@ progress {
   gap: 10px;
   text-align: left;
   border-bottom: 3px solid var(--line);
-  background: #1e2520;
+  background: #fff3d6;
   padding: 15px 18px;
 }
 #takes button[aria-pressed='true'] {
   border-color: var(--mint);
-  background: #29372d;
+  background: #f3dfae;
 }
 #takes strong {
-  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-family: ui-monospace, Consolas, monospace Condensed', ui-monospace, Consolas, monospace, sans-serif;
   font-size: 23px;
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0;
 }
 #takes span {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 details {
   margin-top: 20px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.6;
 }
 summary {
   cursor: pointer;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16.8px;
 }
 details p {
   margin-top: 10px;
 }
 code {
-  font-family: Barlow, sans-serif;
-  font-size: 12px;
+  font-family: Text, sans-serif;
+  font-size: 15px;
   color: var(--muted);
   overflow-wrap: anywhere;
   display: block;
@@ -536,7 +529,7 @@ footer {
   gap: 15px;
   padding: 18px 3.3vw;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   border-top: 1px solid var(--line);
 }
 dialog {
@@ -544,12 +537,12 @@ dialog {
   width: calc(100% - 35px);
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: #202821;
+  background: #fff3d6;
   color: var(--ink);
   padding: 28px;
 }
 dialog::backdrop {
-  background: #030604b8;
+  background: #fff3d6b8;
   backdrop-filter: blur(5px);
 }
 .dialog-title {
@@ -559,14 +552,14 @@ dialog::backdrop {
   margin-bottom: 24px;
 }
 .dialog-title h2 {
-  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-family: ui-monospace, Consolas, monospace Condensed', ui-monospace, Consolas, monospace, sans-serif;
   font-size: 32px;
 }
 #qualification dl {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 12px;
-  font-size: 16px;
+  font-size: 18.5px;
 }
 #qualification dt {
   color: var(--muted);
@@ -576,7 +569,7 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
 }
 #qualification p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.5;
   margin-top: 15px;
 }
@@ -630,14 +623,14 @@ dialog::backdrop {
     font-size: 42px;
   }
   .machine {
-    font-size: 12px;
+    font-size: 15px;
   }
   .masthead > .quiet {
     margin-left: auto;
-    font-size: 14px;
+    font-size: 16.8px;
   }
   .masthead > a {
-    font-size: 14px;
+    font-size: 16.8px;
   }
   main {
     display: block;
@@ -667,7 +660,7 @@ dialog::backdrop {
     gap: 8px;
   }
   .plot-heading > span {
-    font-size: 12px;
+    font-size: 15px;
     max-width: 225px;
     text-align: right;
   }
@@ -683,7 +676,7 @@ dialog::backdrop {
     gap: 8px;
   }
   .spectral-heading > span {
-    font-size: 12px;
+    font-size: 15px;
     max-width: 104px;
   }
   .spectral-heading button {
@@ -697,7 +690,7 @@ dialog::backdrop {
     width: 90px;
   }
   .cursor-row label {
-    font-size: 12px;
+    font-size: 15px;
   }
   .measurements {
     grid-template-columns: repeat(2, 1fr);
@@ -772,3 +765,36 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+/* The same wall and hi-fi as the tape rescue. */
+:root { --bg: #f2b632; font-family: Text, sans-serif; font-weight: 500; }
+html, body { background: #f2b632; color: #4a2410; }
+h1, h2, h3 { font-family: Show, serif; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.masthead { border: 0; }
+.masthead h1 { font-size: clamp(38px, 5vw, 64px); }
+.dot, .machine > span { display: none; }
+.machine strong { font-weight: 700; color: #4a2410; }
+.masthead a.tapes { background: #146b6b; color: #fff; }
+.masthead a, .masthead button { background: #4a2410; color: #fff; border: 0; border-radius: 6px; font-weight: 700; padding: 11px 16px; text-decoration: none; }
+.instrument, .controls, .sources { background: #fff3d6; border: 10px solid #8a4a1f; border-radius: 14px; }
+button { border: 0; border-radius: 6px; background: #4a2410; color: #fff; font-weight: 700; }
+button:hover { background: #6b3512; }
+button[aria-pressed="true"], button[type="submit"] { background: #c4441c; color: #fff; }
+button.quiet { background: #dfc797; color: #4a2410; }
+input, select { background: #fff; border: 2px solid #4a2410; border-radius: 6px; color: #4a2410; font-weight: 650; }
+label { font-weight: 650; color: #4a2410; }
+legend { font-family: Show, serif; font-weight: 400; font-size: 21px; color: #4a2410; }
+.measurements strong { font-family: Text, sans-serif; font-weight: 800; }
+.measurements span { font-size: 16px; }
+#takes button { background: #dfc797; color: #4a2410; }
+#takes button[aria-pressed="true"] { background: #146b6b; color: #fff; }
+#takes button[aria-pressed="true"] span { color: #fff; }
+.color-axis div { background: linear-gradient(#fff3d6, #fabe46, #ec7a1c, #c4441c, #783412, #4a2410); }
+footer { border: 0; color: #4a2410; font-size: 16px; }
+dialog { border: 10px solid #8a4a1f; border-radius: 14px; background: #fff3d6; }
+.swatch.input { background: #146b6b; }
+.swatch.output { background: #ec7a1c; }
+main { gap: 20px; padding: 0 clamp(12px, 2.4vw, 34px) 30px; align-items: start; }
+.exports a, .exports button { display: block; width: 100%; background: #4a2410; color: #fff; text-align: center; border: 0; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-weight: 700; text-decoration: none; }
+.exports a[aria-disabled="true"], .exports button:disabled { opacity: 0.45; }
+.control-title .quiet { padding: 8px 14px; min-width: 76px; }

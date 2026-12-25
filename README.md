@@ -1,81 +1,58 @@
-# Signal Study
+# Save the tapes
 
-A C++ streaming-audio processor with a native CLI and the **same core compiled to WebAssembly**. Inspect real speech through full-record waveforms, amplitude spectrograms and gain-reduction traces. The dark graphite/coral interface uses locally bundled Barlow typography.
+Four real voices, each buried under a noise. Listen, find the noise in the picture, and cut it out without losing the person.
 
-![Actual running DSP workbench](docs/screenshots/workbench.jpg)
+![Dragging three knives onto the straight lines in a sound picture until the voice comes clean](docs/images/tapes.webp)
 
-## Run
+**Try it:** download [`tapes/index.html`](tapes/index.html) and open it. It’s one file, works offline, and plays sound when you press play.
+
+A voice makes smudges that come and go. A whistle never stops, so it draws a straight line, and that gives it away. Three of the tapes can be saved. The fourth can’t, and working out why is part of it.
+
+All the cutting is done by a small C++ program running inside the page.
+
+## The full app
+
+The same C++ program, with every setting. It cuts out low rumble and hum, evens out the loudness, and shows you the sound before and after.
+
+![The audio app, showing the loudness and pitch of a recording before and after](docs/images/app.webp)
 
 ```sh
 python run.py --port 8902
 ```
 
-Open <http://127.0.0.1:8902>. Python serves an explicit local asset list; the checked-in WASM runs processing in a browser worker. No native compilation, paid API, microphone access or account is needed. Audio plays only after an explicit click. The original FFT/synthetic-signal instrument remains at **/legacy**, with its logic and ten tests preserved.
+Open http://127.0.0.1:8902. You only need Python: the C++ part is already compiled for the browser (WebAssembly).
 
-## Inspect and hear the results
+- **It’s checked sample by sample.** A separate Python program that shares no code with it worked out 1,575,840 samples again. Every one matched.
+- **It works on live sound in small pieces.** Feed it 1 sample at a time or 4,096, and the result is exactly the same.
+- **It’s small and closed.** It can only use 256 KB of memory, and it can’t call anything outside itself.
+- **You can’t save an old result by mistake.** Change a setting and the last result is gone until you run it again.
 
-| Input/output spectrum | Actual sample clamp |
-| --- | --- |
-| ![Actual input spectrum](docs/screenshots/input-spectrum.jpg) | ![Measured clamp count](docs/screenshots/sample-clamp.jpg) |
+<details>
+<summary><b>Good to know</b></summary>
 
-[Qualification](docs/screenshots/qualification.jpg) · [Cancellation](docs/screenshots/cancelled.jpg) · [Mobile](docs/screenshots/mobile.jpg) · [Retained FFT lab](docs/screenshots/legacy.jpg). Screenshots come from the running app, not generated mockups.
+- The voices are real people reading books out loud. On the tapes page, the noise was added on purpose.
+- “Noise gone” and “voice kept” are measured by running each one through your settings on its own. That’s only possible because we know what the clean tape sounded like.
+- Matching numbers mean the maths is right. They don’t say whether it sounds nice.
+- More: [how the filters work](docs/METHOD.md), [how it’s built](docs/ARCHITECTURE.md), [how to rebuild it](docs/RUNBOOK.md), [where the voices come from](docs/PROVENANCE.md). The first version, a pitch finder for made-up sounds, is at `/legacy`.
 
-[Watch the actual workflow recording](docs/recordings/workflow.webm). This unedited automated Chromium demonstration comes from the [successful CI run](https://github.com/Michaelhoang8/signal-study/actions/runs/46306505324), including real processing, downloads, cancellation and responsive checks. [Capture provenance](evidence/recording.json) · [15 executed browser checks](evidence/browser-ci.json). No narration or listening assessment was added.
+</details>
 
-- Four complete, licensed **Mini LibriSpeech** utterances: 525,280 samples / 32.83 seconds, mono 16 kHz PCM16.
-- Stateful high-pass and notch filters, a defined peak-envelope compressor, makeup gain and counted sample clamp.
-- Source/configuration/WASM/output hashes in actual downloadable reports; stale results cannot be played or exported after edits/cancellation.
-- Full waveform extrema, complete-window Hann spectrograms, time/frequency inspection and compressor gain reduction.
-- Independent numerical comparison, real malformed-file failures, state continuation and measured native call timing.
-
-| Complete source utterance | Original audio | Actual default processed output |
-| --- | --- | --- |
-| 5694-64038-0002 / 8.770 s | [Input WAV](media/5694-64038-0002.wav) | [Output WAV](media/processed/5694-64038-0002.wav) |
-| 3000-15664-0002 / 7.170 s | [Input WAV](media/3000-15664-0002.wav) | [Output WAV](media/processed/3000-15664-0002.wav) |
-| 7850-286674-0000 / 8.455 s | [Input WAV](media/7850-286674-0000.wav) | [Output WAV](media/processed/7850-286674-0000.wav) |
-| 84-121550-0000 / 8.435 s | [Input WAV](media/84-121550-0000.wav) | [Output WAV](media/processed/84-121550-0000.wav) |
-
-The output links are actual compiled-core transformations, not a claim of better sound. [Output configuration and hashes](media/processed/manifest.json). Optional in-app playback applies a separate −12 dB gain; downloads contain the qualified signal without that gain or normalization.
-
-## Measured qualification
-
-| Check | Retained local result |
-| --- | --- |
-| Independent SciPy/Python versus native/WASM | 12 real-recording/preset cases; 1,575,840 sample positions; maximum float32 discrepancy **0** |
-| Full-record partition invariance | 6 native/WASM checks: blocks 1, 257 and 4,096 exactly match 128 |
-| Native core boundaries | 16,455 assertions covering invalid-block/config atomicity, snapshot resume, frame bounds, float-safe ceiling, reset and in-place bypass |
-| JavaScript/WASM checks | 18 tests, including 10 retained FFT tests, zero imports/fixed memory, async configuration ownership and WAV/spectral conventions |
-| Actual CLI failure cases | 8 malformed-file/parameter cases reject with nonzero exit |
-| Generated transfer-function checks | 5 settled tone responses and an impulse-tail check; explicitly separate from corpus audio |
-| Native process-call timing | 13,152 measured 128-sample calls; median **2.5 µs**, p99 **3.9 µs** on the recorded Windows host |
-
-Native timing uses an AMD Ryzen 5 7600X host and LLVM-MinGW clang 23.1.6. Short terminal blocks are excluded; the measurement includes scheduler noise and may use warm caches. It does **not** establish embedded power consumption or a real-time deadline. The browser allocates/copies and deliberately yields between batches. WASM memory is fixed at **256 KiB** and the compiled module has **zero host imports**.
-
-[Independent reconciliation](evidence/independent-reconciliation.json) · [Native qualification](evidence/native-qualification.json) · [Peer review](evidence/independent-review.json) · [Build record](evidence/build.json). The independent verifier imports no application helper; tolerances remain explicit even though the retained run observed exact float32 agreement.
-
-## Build and verify
+## Building and checking it
 
 ```sh
+node --test
+python -m unittest discover -s tests
+
 python -m pip install -r requirements-verification.txt
 python scripts/fetch_toolchain.py
-python scripts/build.py --cxx g++
-runtime/build/test-dsp
-node --test
-npm run check
-python -m unittest discover -s tests -v
-node scripts/render_examples.mjs
+python scripts/build.py
 python scripts/verify_dsp.py
-python scripts/qualify_native.py
 ```
 
-On Windows, pass a suitable clang++/MinGW executable and use `runtime/build/test-dsp.exe`. The pinned SDK is installed only into ignored `.runtime`; core processing uses one readable C++ implementation, not a JavaScript reimplementation. [Full runbook](docs/RUNBOOK.md).
+The first two need nothing installed. The rest downloads a pinned compiler, builds the C++ for your computer and for the browser, and does the sample-by-sample check.
 
-CI is configured for Linux/Windows JavaScript and HTTP checks, a fresh Linux native/WASM build and independent qualification, and Chromium execution with actual downloads/screenshots/WebM recording using Playwright 1.58 on Ubuntu 24.04. Local browser review and hosted CI execution are distinct evidence sources.
+## Credit
 
-The [actual browser review](evidence/browser-review.json) covers desktop/mobile layout, source selection, spectrum inspection, clipping, cancellation and downloads. The downloaded WAV exactly matches the independently checked default output. Browser timer quantization produces a median of 0 ms for short calls; this does not mean processing is instantaneous. No subjective listening assessment or local video recording is claimed.
+Voices: [Mini LibriSpeech](https://www.openslr.org/31/), prepared by Vassil Panayotov with Daniel Povey from [LibriVox](https://librivox.org) readings, [CC BY 4.0](media/CC-BY-4.0.txt).
 
-## Method and limits
-
-This is an offline engineering study. It does not claim clinical benefit, hearing-device deployment, subjective speech enhancement, MATLAB/Simulink execution, true-peak limiting or formal timing guarantees. The compressor follows a defined peak envelope; the spectrogram reports one-sided **amplitude**, not PSD. [Mathematics and conventions](docs/METHOD.md) · [Architecture and trust boundaries](docs/ARCHITECTURE.md).
-
-Original code is [MIT](LICENSE). Speech and derived recordings retain [CC BY 4.0](media/CC-BY-4.0.txt), attributed to LibriSpeech's creators and LibriVox. [Original FLAC/transcript and transformation provenance](media/provenance.json), [linked-runtime notices](third_party/sources.json), [font licenses](web/fonts/sources.json), and [complete provenance](docs/PROVENANCE.md) are included. Existing repository history is preserved; it has not been backdated.
+Code: [MIT](LICENSE). Fonts: Shrikhand and Outfit, under the SIL Open Font License.

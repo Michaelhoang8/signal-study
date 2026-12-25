@@ -22,7 +22,13 @@ let spectrumMode = 'output',
 const urls = new Set();
 const format = (value, places = 2) =>
   Number(value).toLocaleString(undefined, { maximumFractionDigits: places });
-const db = (value) => `${(20 * Math.log10(Math.max(value, 1e-9))).toFixed(1)} dBFS`;
+const db = (value) => `${(20 * Math.log10(Math.max(value, 1e-9))).toFixed(1)} dB`;
+// The transcripts come in capitals.
+const sentence = (text) => {
+  const low = text.toLowerCase();
+  return low[0].toUpperCase() + low.slice(1).replace(/\b(atlanta|chattahoochee|joe|johnston)\b/g, (word) => word[0].toUpperCase() + word.slice(1));
+};
+const firstWords = (take) => `“${sentence(take.transcript).split(' ').slice(0, 5).join(' ')}…”`;
 const sha = async (bytes) =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
     .map((v) => v.toString(16).padStart(2, '0'))
@@ -63,7 +69,7 @@ function invalidate(message) {
   $('progress').value = 0;
   for (const id of ['output-rms', 'output-peak', 'clamped']) $(id).textContent = '—';
   $('status').textContent = message;
-  $('machine-state').textContent = 'State reset · output unqualified';
+  $('machine-state').textContent = 'Settings changed';
   document.body.dataset.state = 'unprocessed';
   redraw();
 }
@@ -78,7 +84,7 @@ function configuration() {
 async function chooseTake(take) {
   const ticket = ++sourceRevision;
   source = null;
-  invalidate('Loading source and checking its SHA-256.');
+  invalidate('Loading the recording.');
   $('listen-input').disabled = true;
   $('download-input').setAttribute('aria-disabled', 'true');
   for (const button of $('takes').children)
@@ -93,11 +99,11 @@ async function chooseTake(take) {
     if (audio.rate !== take.sample_rate || audio.samples.length !== take.frames)
       throw Error('Source audio shape differs from manifest.');
     source = { take, audio, sha256: digest };
-    $('take-id').textContent = take.id;
+    $('take-id').textContent = firstWords(take);
     $('take-meta').textContent =
-      `${take.duration_seconds.toFixed(3)} s · ${format(take.frames, 0)} samples · mono 16-bit PCM`;
-    $('transcript').textContent = take.transcript;
-    $('source-hash').textContent = `WAV SHA-256 ${digest}`;
+      `${take.duration_seconds.toFixed(1)} seconds, ${format(take.frames, 0)} samples`;
+    $('transcript').textContent = `${sentence(take.transcript)}.`;
+    $('source-hash').textContent = `File fingerprint: ${digest}`;
     $('download-input').href = '/' + take.wav;
     $('download-input').download = take.id + '-input.wav';
     $('download-input').setAttribute('aria-disabled', 'false');
@@ -122,20 +128,20 @@ function processAudio() {
   if (!source || !form.reportValidity()) return;
   const config = configuration(),
     block = Number(form.elements.namedItem('block').value);
-  invalidate('Processing source audio in bounded blocks.');
+  invalidate('Working.');
   const ticket = runRevision;
   const selectedSource = source;
   worker = new Worker('/web/worker.js', { type: 'module' });
   const owned = worker;
   $('run').disabled = true;
   $('cancel').disabled = false;
-  $('machine-state').textContent = `${block} samples / block · processing`;
+  $('machine-state').textContent = 'Working';
   document.body.dataset.state = 'processing';
   owned.onmessage = async ({ data }) => {
     if (ticket !== runRevision || owned !== worker) return;
     if (data.type === 'progress') {
       $('progress').value = data.fraction;
-      $('status').textContent = `${data.stage} · ${Math.round(data.fraction * 100)}%`;
+      $('status').textContent = `${Math.round(data.fraction * 100)}%`;
       return;
     }
     if (data.type === 'error') {
@@ -160,10 +166,10 @@ function processAudio() {
       $('output-peak').textContent = db(data.metrics.output_peak);
       $('clamped').textContent = format(data.metrics.clamped, 0);
       $('gain-summary').textContent =
-        `Maximum reduction ${(-20 * Math.log10(Math.max(data.metrics.minimum_gain, 1e-9))).toFixed(1)} dB · makeup excluded`;
+        `At most ${(-20 * Math.log10(Math.max(data.metrics.minimum_gain, 1e-9))).toFixed(1)} dB`;
       $('status').textContent =
-        `${format(data.metrics.frames, 0)} samples processed · ${data.timing.processMilliseconds.toFixed(1)} ms worker processing, including scheduled yields.`;
-      $('machine-state').textContent = `${block} samples / block · complete`;
+        `${format(data.metrics.frames, 0)} samples done in ${data.timing.processMilliseconds.toFixed(0)} thousandths of a second.`;
+      $('machine-state').textContent = 'Done';
       document.body.dataset.state = 'complete';
       redraw();
     } catch (error) {
@@ -187,9 +193,9 @@ function canvas(id) {
   return { context, width: rect.width, height: rect.height };
 }
 function background(context, width, height, horizontal = true) {
-  context.fillStyle = '#121815';
+  context.fillStyle = '#4a2410';
   context.fillRect(0, 0, width, height);
-  context.strokeStyle = '#2c3931';
+  context.strokeStyle = '#7a4a28';
   context.lineWidth = 0.6;
   for (let i = 0; i <= 8; i++) {
     const x = (width * i) / 8;
@@ -211,7 +217,7 @@ function cursorFraction() {
   return Number($('cursor').value) / 1000;
 }
 function cursorLine(context, width, height) {
-  context.strokeStyle = '#e5ecd5';
+  context.strokeStyle = '#ffffff';
   context.lineWidth = 1;
   context.setLineDash([3, 3]);
   context.beginPath();
@@ -225,8 +231,8 @@ function drawWave() {
   background(context, width, height);
   if (!source) return;
   for (const [samples, color] of [
-    [source.audio.samples, '#7d9285'],
-    [result?.output, '#ff856c'],
+    [source.audio.samples, '#38b6a4'],
+    [result?.output, '#f59a3c'],
   ]) {
     if (!samples) continue;
     const buckets = minMaxBuckets(samples, Math.max(1, Math.min(4000, Math.floor(width))));
@@ -244,13 +250,13 @@ function drawWave() {
 }
 function color(value) {
   const palette = [
-    [16, 21, 19],
-    [27, 40, 38],
-    [80, 50, 76],
-    [164, 65, 78],
-    [245, 125, 91],
-    [255, 197, 140],
-    [255, 246, 199],
+    [74, 36, 16],
+    [96, 44, 17],
+    [140, 56, 20],
+    [196, 68, 28],
+    [236, 122, 28],
+    [250, 190, 70],
+    [255, 243, 214],
   ];
   const normalized = Math.max(0, Math.min(1, (value + 90) / 90)) * (palette.length - 1);
   const left = Math.floor(normalized),
@@ -279,15 +285,15 @@ function drawSpectrum() {
   const { context, width, height } = canvas('spectrogram');
   background(context, width, height, false);
   if (!result) {
-    context.fillStyle = '#a9b4aa';
-    context.font = '14px Barlow';
+    context.fillStyle = '#fff3d6';
+    context.font = '14px Text';
     context.textAlign = 'center';
     context.fillText(
-      worker ? 'Measuring complete audio…' : 'Process audio to measure its spectrum',
+      worker ? 'Working…' : 'Run it to see the picture',
       width / 2,
       height / 2,
     );
-    $('spectrum-value').textContent = 'No qualified spectrum';
+    $('spectrum-value').textContent = '';
     return;
   }
   const spectrum = spectrumMode === 'input' ? result.inputSpectrum : result.outputSpectrum;
@@ -298,7 +304,7 @@ function drawSpectrum() {
   context.drawImage(textures[spectrumMode], left, 0, span, height);
   cursorLine(context, width, height);
   const y = height * (1 - frequencyBin / (spectrum.bins - 1));
-  context.strokeStyle = '#c9d8c466';
+  context.strokeStyle = '#ffffff88';
   context.beginPath();
   context.moveTo(0, y);
   context.lineTo(width, y);
@@ -306,12 +312,12 @@ function drawSpectrum() {
   const sample = cursorFraction() * (source.audio.samples.length - 1);
   const rawFrame = (sample - spectrum.size / 2) / spectrum.hop;
   if (rawFrame < -0.5 || rawFrame > spectrum.frames - 0.5) {
-    $('spectrum-value').textContent = 'No complete Hann window at this edge';
+    $('spectrum-value').textContent = 'Too close to the edge to measure';
   } else {
     const frame = Math.max(0, Math.min(spectrum.frames - 1, Math.round(rawFrame)));
     const value = spectrum.values[frame * spectrum.bins + frequencyBin];
     $('spectrum-value').textContent =
-      `${format((frequencyBin * spectrum.rate) / spectrum.size, 2)} Hz · ${value.toFixed(1)} dBFS`;
+      `${format((frequencyBin * spectrum.rate) / spectrum.size, 2)} Hz, ${value.toFixed(0)} dB`;
   }
 }
 function drawGain() {
@@ -319,7 +325,7 @@ function drawGain() {
   background(context, width, height);
   if (!result) return;
   const buckets = minMaxBuckets(result.gains, Math.max(1, Math.min(4000, Math.floor(width))));
-  context.strokeStyle = '#bad8a9';
+  context.strokeStyle = '#fabe46';
   context.lineWidth = 1.5;
   context.beginPath();
   for (let i = 0; i < buckets.lows.length; i++) {
@@ -331,8 +337,8 @@ function drawGain() {
   }
   context.stroke();
   cursorLine(context, width, height);
-  context.fillStyle = '#a9b4aa';
-  context.font = '12px Barlow';
+  context.fillStyle = '#fff3d6';
+  context.font = '12px Text';
   context.fillText('0 dB', 6, 14);
   context.fillText('−36', 6, height - 6);
 }
@@ -380,7 +386,7 @@ async function listen(output) {
     node.start();
     $('stop-audio').disabled = false;
   } catch (error) {
-    $('status').textContent = `Playback unavailable: ${error.message}`;
+    $('status').textContent = `It won’t play: ${error.message}`;
   }
 }
 function download(bytes, name, type) {
@@ -427,13 +433,13 @@ form.onsubmit = (event) => {
   event.preventDefault();
   processAudio();
 };
-form.oninput = () => invalidate('Parameters changed. Process audio to qualify new output.');
+form.oninput = () => invalidate('Settings changed. Run it again.');
 $('reset').onclick = () => {
   form.reset();
-  invalidate('Default parameters restored. Process audio to qualify output.');
+  invalidate('Back to the usual settings. Run it again.');
 };
 $('cancel').onclick = () => {
-  invalidate('Cancelled. No processed output is available.');
+  invalidate('Stopped.');
   document.body.dataset.state = 'cancelled';
 };
 $('cursor').oninput = redraw;
@@ -476,27 +482,26 @@ $('close-evidence').onclick = () => $('evidence-dialog').close();
 $('show-evidence').onclick = () => {
   const list = element('dl');
   for (const [key, value] of [
-    ['Real recording cases', qualification?.corpus_cases.length ?? '—'],
-    ['Samples independently compared', format(qualification?.compared_samples ?? 0, 0)],
-    ['Exact partition checks', qualification?.block_partition_checks.length ?? '—'],
-    ['WASM linear memory', '256 KiB / fixed'],
-    ['Host imports', '0'],
+    ['Recordings and settings checked', qualification?.corpus_cases.length ?? '—'],
+    ['Samples compared, one by one', format(qualification?.compared_samples ?? 0, 0)],
+    ['Same result in different-sized pieces', qualification?.block_partition_checks.length ?? '—'],
+    ['Memory it can use', '256 KB, never more'],
     [
-      'Current block duration',
+      'One piece of sound lasts',
       result ? `${((result.block / result.config.rate) * 1000).toFixed(2)} ms` : '—',
     ],
-    ['Browser call median', result ? `${result.timing.medianMilliseconds.toFixed(4)} ms` : '—'],
-    ['Browser call p99', result ? `${result.timing.p99Milliseconds.toFixed(4)} ms` : '—'],
+    ['Usual time to work on it', result ? `${result.timing.medianMilliseconds.toFixed(4)} ms` : '—'],
+    ['Slowest 1 in 100', result ? `${result.timing.p99Milliseconds.toFixed(4)} ms` : '—'],
   ])
     list.append(element('dt', key), element('dd', String(value)));
   $('qualification').replaceChildren(
     list,
     element(
       'p',
-      'Native/WASM results are checked against an independent SciPy filter and Python compressor recurrence. Host measurements do not establish embedded-device timing.',
+      'A separate program in Python, sharing no code with this one, worked out every sample again. Both gave the same answer.',
     ),
   );
-  $('wasm-hash').textContent = `WASM SHA-256 ${wasmHash ?? 'loading'}`;
+  $('wasm-hash').textContent = `Program fingerprint: ${wasmHash ?? 'loading'}`;
   $('evidence-dialog').showModal();
 };
 document.addEventListener('visibilitychange', () => {
@@ -525,10 +530,10 @@ try {
       const button = element('button');
       button.dataset.id = take.id;
       button.append(
-        element('strong', take.id),
+        element('strong', firstWords(take)),
         element(
           'span',
-          `${take.duration_seconds.toFixed(3)} s / ${format(take.frames, 0)} samples`,
+          `${take.duration_seconds.toFixed(1)} seconds`,
         ),
       );
       button.onclick = () => chooseTake(take);

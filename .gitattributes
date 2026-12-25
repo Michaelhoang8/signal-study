@@ -13,11 +13,12 @@
 *.wasm -text
 *.flac -text
 *.wav -text
-*.ttf -text
 *.jpg -text
 *.png -text
 *.webm -text
 media/source/** -text
 media/CC-BY-4.0.txt -text -whitespace
-web/fonts/OFL-*.txt -text -whitespace
 third_party/** -text -whitespace
+*.woff2 -text
+*.webp -text
+tapes/page/*OFL.txt -text -whitespace

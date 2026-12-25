@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save the tapes</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2")}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--wall:#f2b632;--brown:#4a2410;--rust:#c4441c;--orange:#ec7a1c;--cream:#fff3d6;--teal:#146b6b;--wood:#8a4a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--brown);font:500 1.12rem/1.42 Text,sans-serif}
+h1,h2{font-family:Show,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3rem,8.6vw,7.6rem)}
+h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+p{margin:0;max-width:64ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.in{max-width:1400px;margin:auto;padding:0 clamp(14px,3.6vw,48px);position:relative}
+.wall{position:relative;overflow:hidden}
+.wall>svg{position:absolute;inset:0;width:100%;height:100%}
+header{padding-top:clamp(22px,3.6vw,46px)!important;padding-bottom:clamp(84px,11vw,150px)!important;display:grid;gap:12px}
+header p{font-size:1.32rem;max-width:44ch;font-weight:600}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(-120px,-8.4vw,-62px)}
+.shelf button{border:0;padding:0;background:none;text-align:left}
+.shelf svg{display:block;width:100%}
+.shelf button[aria-pressed=true]{transform:translateY(-12px)}
+.shelf button[aria-pressed=true] svg{outline:5px solid var(--teal);outline-offset:3px;border-radius:12px}
+.deck{background:var(--wood);border-radius:16px;padding:clamp(12px,1.6vw,22px);margin-top:26px;box-shadow:inset 0 0 0 5px #a9612d,0 10px 0 #6b3512}
+.face{background:var(--cream);border-radius:8px;padding:clamp(14px,2vw,28px);display:grid;gap:20px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;align-items:center}
+.head p{font-size:1.12rem}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.keys button{border:0;border-radius:6px;background:var(--brown);color:#fff;font-weight:700;padding:13px 18px;box-shadow:0 5px 0 #26110600}
+.keys button[aria-pressed=true]{background:var(--rust)}
+.keys .stop{background:#dfc797;color:var(--brown)}
+.screen{position:relative;background:var(--brown);border-radius:6px;padding:0}
+#picture{display:block;width:100%;height:clamp(260px,32vw,420px);touch-action:none;cursor:ns-resize;border-radius:6px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(230px,290px);gap:22px;align-items:start}
+.tool{display:grid;gap:7px;justify-items:center;text-align:center}
+.tool svg{width:100%;max-width:128px}
+.tool b{font-weight:750;line-height:1.15}
+.tool input{width:100%;accent-color:var(--rust)}
+.tool output{font-weight:650;font-variant-numeric:tabular-nums}
+.fine{display:flex;gap:8px}
+.fine button{border:2px solid var(--brown);background:#fff;border-radius:6px;font-weight:800;width:44px;height:36px;padding:0;line-height:1}
+.needles{display:grid;gap:12px}
+.needles svg{display:block;width:100%}
+#word{font:400 clamp(1.25rem,2.1vw,1.8rem)/1.3 Show,serif;min-height:2.6em;max-width:none}
+#word small{display:block;font:600 1.12rem/1.4 Text,sans-serif;margin-top:4px}
+.after{padding-top:44px;padding-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:26px 54px;align-items:start}
+.after>div{display:grid;gap:12px}
+summary{cursor:pointer;font-weight:800}
+.after ul{padding-left:21px;margin:9px 0 0;display:grid;gap:7px}
+a{color:var(--brown)}
+@media(max-width:1000px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.needles{grid-column:1/-1;grid-template-columns:1fr 1fr}.after{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.wall>svg{display:none}}
+@media(max-width:620px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-54px}.keys button{padding:11px 13px}}
+</style>
+<div class="wall"><svg viewBox="0 0 1400 420" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="34" transform="translate(330 0)"><path d="M560 -20C900 -20 760 400 1080 330" stroke="#4a2410"/><path d="M594 -40C930 -40 800 366 1080 296" stroke="#c4441c"/><path d="M628 -60C962 -60 840 332 1080 262" stroke="#ec7a1c"/><path d="M662 -80C994 -80 880 298 1080 228" stroke="#fff3d6"/><path d="M696 -100C1026 -100 920 264 1080 194" stroke="#146b6b"/></g></svg>
+<header class="in"><h1>Save the tapes</h1><p>Four real voices, each buried under a noise. Listen, find the noise in the picture, and cut it out without losing the person.</p></header></div>
+<main class="in">
+<div class="shelf" id="shelf" role="group" aria-label="Pick a tape"></div>
+<section class="deck"><div class="face">
+<div class="head"><div><h2 id="name"></h2><p id="trouble"></p></div><div class="keys"><button id="bad">Play the ruined tape</button><button id="mine">Play your fix</button><button class="stop" id="stop">Stop</button></div></div>
+<div class="screen"><canvas id="picture" role="img"></canvas></div>
+<div class="tools" id="tools"></div>
+<p id="word" aria-live="polite"></p>
+</div></section>
+<section class="after"><div><h2>Reading the picture</h2><p>Time runs left to right. Low sounds are at the bottom and high ones at the top. A voice makes smudges that come and go. A whistle never stops, so it draws a straight line, and that’s what gives it away.</p><p>Drag a knife onto the line. It clicks into place when it’s close.</p></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>The voices are real people reading books out loud. The noise was added here, on purpose.</li>
+<li>The cutting is done by a C++ program running inside this page. It’s the same code as the full app.</li>
+<li>“Noise gone” and “voice kept” are measured by running each one through your settings on its own. That’s only possible because we know what the clean tape sounded like.</li>
+<li>The last tape can’t be saved with these tools. Hiss is at every pitch, so there’s nowhere to cut that isn’t also the voice.</li>
+<li>Tapes play quieter than full volume.</li></ul></details>
+<p>Recordings: <a href="https://www.openslr.org/31/">Mini LibriSpeech</a>, prepared by Vassil Panayotov with Daniel Povey from LibriVox readings, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></section>
+</main>
+<script>
+const SOUNDS=@@SOUNDS@@;
+const CORE="@@WASM@@";
+@@CODE@@
+</script>
+</html>

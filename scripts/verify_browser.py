@@ -65,23 +65,23 @@ def main():
 
             page.goto(URL)
             expect(page.locator("body")).to_have_attribute("data-state", "complete")
-            expect(page.locator("#take-id")).to_have_text("5694-64038-0002")
-            expect(page.locator("#status")).to_contain_text("140,320 samples processed")
+            expect(page.locator("#take-id")).to_contain_text("We passed around Atlanta")
+            expect(page.locator("#status")).to_contain_text("140,320 samples done")
             expect(page.locator("#clamped")).to_have_text("0")
             verify_plot_layout()
             checks.append("spectrogram_does_not_overlap_time_cursor_or_gain")
-            assert "Barlow" in page.locator("body").evaluate(
+            assert "Text" in page.locator("body").evaluate(
                 "node => getComputedStyle(node).fontFamily"
             )
             assert (
                 page.locator("body").evaluate(
                     "node => getComputedStyle(node).colorScheme"
                 )
-                == "dark"
+                == "light"
             )
             page.screenshot(path=str(OUTPUT / "workbench.png"), full_page=True)
             checks.append(
-                "actual_licensed_audio_processed_by_compiled_core_dark_custom_font"
+                "actual_licensed_audio_processed_by_compiled_core_custom_font"
             )
 
             page.locator("[data-spectrum=input]").click()
@@ -165,9 +165,9 @@ def main():
 
             page.locator("#takes button").nth(1).click()
             page.locator("#takes button").nth(3).click()
-            expect(page.locator("#take-id")).to_have_text("84-121550-0000")
+            expect(page.locator("#take-id")).to_contain_text("But with full ravishment")
             expect(page.locator("body")).to_have_attribute("data-state", "complete")
-            expect(page.locator("#status")).to_contain_text("134,960 samples processed")
+            expect(page.locator("#status")).to_contain_text("134,960 samples done")
             checks.append("newest_source_selection_owns_result")
 
             for width in [390, 768, 1440]:
@@ -185,16 +185,23 @@ def main():
                 if width == 390:
                     page.screenshot(path=str(OUTPUT / "mobile.png"), full_page=True)
             page.goto(URL + "/legacy")
-            assert "Barlow" in page.locator("body").evaluate(
+            assert "Text" in page.locator("body").evaluate(
                 "node => getComputedStyle(node).fontFamily"
             )
             assert (
                 page.locator("body").evaluate(
                     "node => getComputedStyle(node).colorScheme"
                 )
-                == "dark"
+                == "light"
             )
-            checks.append("preserved_fft_route_is_dark_with_custom_font")
+            checks.append("first_version_still_opens")
+            page.goto(URL + "/tapes/")
+            expect(page.locator("body")).to_have_attribute("data-ready", "yes")
+            slider = page.get_by_label("Knife 1", exact=True)
+            slider.fill("896")
+            expect(page.locator("#word")).to_contain_text("Perhaps the profession")
+            page.screenshot(path=str(OUTPUT / "tapes.png"), full_page=True)
+            checks.append("a_ruined_tape_can_be_saved")
             assert not errors, errors
             context.close()
             browser.close()

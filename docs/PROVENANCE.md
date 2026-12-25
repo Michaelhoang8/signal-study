@@ -8,10 +8,6 @@ Selection took the first complete 6–15 second utterance encountered for each o
 
 Original project code is MIT licensed. The committed WASM contains linked WASI SDK34 libc/libm and LLVM runtime code. The exact pinned SDK asset SHA-256 values are in `scripts/fetch_toolchain.py`; the build record identifies compiler versions and flags. [Third-party notices](../third_party/sources.json) preserve upstream licenses at the SDK's pinned wasi-libc commit `2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13` and LLVM commit `895aa2c896ada719451be2e3673c83da8ddf1141`. Native executables and SDK archives are ignored build artifacts.
 
-Barlow and Barlow Condensed are bundled from Google Fonts under the SIL Open Font License. [Font source hashes and licenses](../web/fonts/sources.json) are retained locally; the app makes no font-provider requests.
-
-Seven screenshots were captured from the actual running app in a local browser on November 29, 2026, not generated mockups. Their exact dimensions and hashes are in `evidence/screenshots.json`. Full-page workbench and clamp captures, input inspection, cancellation, qualification, narrow layout and the legacy FFT instrument are represented. The actual browser-downloaded default WAV and JSON report are retained under `evidence/`; the WAV matches the independently verified processed example byte for byte. No local audio playback or video recording was verified. CI is configured to retain actual Chromium screenshots and WebM when it runs; its execution is a separate evidence source.
-
-The first desktop review exposed a CSS intrinsic-size bug: the spectrogram canvas enlarged an implicit grid row and painted beneath the time controls. An explicit bounded row and zero minimum canvas height corrected it. Subsequent actual desktop/mobile captures verify separation, and CI includes geometric containment assertions. This changed layout only, not the spectral or processor mathematics.
+Shrikhand and Outfit come from [Fontsource](https://fontsource.org) under the SIL Open Font License. Their licences are beside them in `tapes/page/`.
 
 Generated tones/impulse are labeled verification fixtures and are never described as publisher recordings. Native timing is measured host evidence, not a production-device benchmark.

@@ -11,94 +11,91 @@
   <body>
     <header class="masthead">
       <div>
-        <span class="eyebrow">STREAMING DSP</span>
-        <h1>Signal Study<span class="dot">.</span></h1>
+                <h1>Signal Study<span class="dot">.</span></h1>
       </div>
       <div class="machine">
-        <span>C++ / WEBASSEMBLY</span><strong id="machine-state">Loading core</strong>
+        <span>C++</span><strong id="machine-state">Warming up</strong>
       </div>
-      <button id="show-evidence" class="quiet">Qualification</button><a href="/legacy">FFT lab</a>
+      <button id="show-evidence" class="quiet">Is it right?</button><a class="tapes" href="/tapes/">Save the tapes</a><a href="/legacy">First version</a>
     </header>
     <main>
-      <section class="instrument" aria-label="Audio analysis">
+      <section class="instrument" aria-label="The recording">
         <div class="transport">
           <div class="take-heading">
-            <span class="eyebrow">COMPLETE SOURCE UTTERANCE</span>
-            <h2 id="take-id">—</h2>
+                        <h2 id="take-id">—</h2>
             <p id="take-meta"></p>
           </div>
           <div class="listen">
-            <button id="listen-input" disabled>Listen input</button
-            ><button id="listen-output" disabled>Listen output</button
+            <button id="listen-input" disabled>Play before</button
+            ><button id="listen-output" disabled>Play after</button
             ><button id="stop-audio" aria-label="Stop audio" disabled>Stop</button
-            ><span>Playback −12 dB</span>
+            ><span>Plays quietly</span>
           </div>
         </div>
         <div class="plot-heading">
-          <h3>Waveform</h3>
+          <h3>Loudness</h3>
           <span
-            ><i class="swatch input"></i>Input <i class="swatch output"></i>Output · full record /
-            fixed ±1 scale</span
+            ><i class="swatch input"></i>Before <i class="swatch output"></i>After</span
           >
         </div>
         <div class="plot waveform-wrap">
-          <canvas id="waveform" aria-label="Full input and processed output waveform"></canvas>
+          <canvas id="waveform" aria-label="The sound before and after"></canvas>
         </div>
         <div class="time-axis" id="time-axis"></div>
         <div class="spectral-heading">
-          <h3>Spectrogram</h3>
-          <div role="group" aria-label="Spectrogram signal">
-            <button data-spectrum="input" aria-pressed="false">Input</button
-            ><button data-spectrum="output" aria-pressed="true">Output</button>
+          <h3>Pitch</h3>
+          <div role="group" aria-label="Which sound to show">
+            <button data-spectrum="input" aria-pressed="false">Before</button
+            ><button data-spectrum="output" aria-pressed="true">After</button>
           </div>
-          <span>512-point Hann / 128 hop</span>
+          <span>Click anywhere to measure it</span>
         </div>
         <div class="spectrogram-wrap">
           <div class="frequency-axis">
             <span>8 kHz</span><span>6</span><span>4</span><span>2</span><span>0</span>
           </div>
-          <canvas id="spectrogram" aria-label="Short-time amplitude spectrum"></canvas>
+          <canvas id="spectrogram" aria-label="How loud each pitch is over time"></canvas>
           <div class="color-axis">
-            <span>0 dBFS</span>
+            <span>Loud</span>
             <div></div>
-            <span>−90</span>
+            <span>Quiet</span>
           </div>
         </div>
         <div class="cursor-row">
-          <label for="cursor">Inspect time</label
+          <label for="cursor">Look at one moment</label
           ><input id="cursor" type="range" min="0" max="1000" value="0" /><output id="cursor-value"
             >0.000 s</output
-          ><span id="spectrum-value">Run processing to inspect spectra</span>
+          ><span id="spectrum-value"></span>
         </div>
         <div class="plot-heading gain-heading">
-          <h3>Gain reduction</h3>
-          <span id="gain-summary">Compressor only · makeup excluded</span>
+          <h3>How much it was turned down</h3>
+          <span id="gain-summary"></span>
         </div>
         <div class="plot gain-wrap">
-          <canvas id="gain" aria-label="Compressor gain reduction over time"></canvas>
+          <canvas id="gain" aria-label="How much the loud parts were turned down"></canvas>
         </div>
         <div class="measurements">
-          <div><span>INPUT RMS</span><strong id="input-rms">—</strong></div>
-          <div><span>OUTPUT RMS</span><strong id="output-rms">—</strong></div>
-          <div><span>OUTPUT PEAK</span><strong id="output-peak">—</strong></div>
-          <div><span>CLAMPED SAMPLES</span><strong id="clamped">—</strong></div>
+          <div><span>Loudness before</span><strong id="input-rms">—</strong></div>
+          <div><span>Loudness after</span><strong id="output-rms">—</strong></div>
+          <div><span>Loudest moment</span><strong id="output-peak">—</strong></div>
+          <div><span>Chopped-off peaks</span><strong id="clamped">—</strong></div>
         </div>
       </section>
       <aside class="controls">
         <div class="control-title">
-          <h2>Processing</h2>
+          <h2>Settings</h2>
           <button id="reset" class="quiet">Reset</button>
         </div>
         <form id="settings">
           <fieldset>
-            <legend>Filter</legend>
+            <legend>Cut out</legend>
             <label
-              >High-pass <span>Hz · 0 bypass</span
+              >Everything below <span>Hz, 0 for off</span
               ><input name="highpass" type="number" min="0" max="2000" step="1" value="80" /></label
             ><label
-              >Notch <span>Hz · Q 20</span
+              >One hum <span>Hz</span
               ><select name="notch">
-                <option value="0">Bypass</option>
+                <option value="0">Off</option>
                 <option value="50">50 Hz</option>
                 <option value="60" selected>60 Hz</option>
                 <option value="120">120 Hz</option>
@@ -106,9 +103,9 @@
             >
           </fieldset>
           <fieldset>
-            <legend>Compression</legend>
+            <legend>Even out the loudness</legend>
             <label
-              >Threshold <span>dBFS</span
+              >Turn down above <span>dB</span
               ><input
                 name="threshold_db"
                 type="number"
@@ -117,12 +114,12 @@
                 step="1"
                 value="-24" /></label
             ><label
-              >Ratio <span>:1</span
+              >How hard <span>to 1</span
               ><input name="ratio" type="number" min="1" max="12" step="0.5" value="4"
             /></label>
             <div class="paired">
               <label
-                >Attack <span>ms</span
+                >Starts in <span>ms</span
                 ><input
                   name="attack_ms"
                   type="number"
@@ -131,18 +128,18 @@
                   step="1"
                   value="8" /></label
               ><label
-                >Release <span>ms</span
+                >Lets go in <span>ms</span
                 ><input name="release_ms" type="number" min="5" max="1000" step="1" value="180"
               /></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Output</legend>
+            <legend>Finish</legend>
             <label
-              >Makeup <span>dB</span
+              >Then turn up by <span>dB</span
               ><input name="makeup_db" type="number" min="0" max="18" step="1" value="6" /></label
             ><label
-              >Sample ceiling <span>linear</span
+              >Never go past <span>1 is full</span
               ><input
                 name="ceiling"
                 type="number"
@@ -151,7 +148,7 @@
                 step="0.01"
                 value="0.98" /></label
             ><label
-              >Block length <span>samples</span
+              >Work in pieces of <span>samples</span
               ><select name="block">
                 <option>1</option>
                 <option>64</option>
@@ -162,55 +159,51 @@
               </select></label
             >
           </fieldset>
-          <button type="submit" id="run" disabled>Process audio</button
+          <button type="submit" id="run" disabled>Run it</button
           ><button type="button" id="cancel" disabled>Cancel</button>
         </form>
-        <progress id="progress" max="1" value="0" aria-label="Processing progress"></progress>
-        <p id="status" role="status">Loading licensed source records.</p>
+        <progress id="progress" max="1" value="0" aria-label="Progress"></progress>
+        <p id="status" role="status">Loading the recordings.</p>
         <div class="exports">
-          <h3>Export</h3>
-          <a id="download-input" aria-disabled="true">Input WAV</a
-          ><button id="download-output" disabled>Output WAV</button
-          ><button id="download-report" disabled>Analysis JSON</button>
+          <h3>Save</h3>
+          <a id="download-input" aria-disabled="true">Before (WAV)</a
+          ><button id="download-output" disabled>After (WAV)</button
+          ><button id="download-report" disabled>The numbers (JSON)</button>
         </div>
         <p class="technical-note">
-          Peak-envelope compression, no lookahead. Sample clamp is not a true-peak limiter.
-          Parameters apply to a new run with reset state.
+          Every run starts fresh, so the same settings always give the same sound.
         </p>
       </aside>
-      <section class="sources" aria-label="Licensed source takes">
+      <section class="sources" aria-label="Pick a recording">
         <div class="source-title">
-          <h2>Source recordings</h2>
-          <span>Mini LibriSpeech · CC BY 4.0 · complete utterances</span>
+          <h2>Pick a recording</h2>
+          <span>Real people reading books out loud</span>
         </div>
         <div id="takes"></div>
         <details>
-          <summary>Transcript and source</summary>
+          <summary>What they say, and where it’s from</summary>
           <p id="transcript"></p>
           <p>
-            LibriSpeech: Vassil Panayotov, with assistance from Daniel Povey; audiobook readings
-            from LibriVox.
-            <a href="https://www.openslr.org/31/" target="_blank" rel="noopener">Publisher</a> ·
-            <a href="/media/provenance.json" download>Source manifest</a>
+            Mini LibriSpeech, prepared by Vassil Panayotov with Daniel Povey from LibriVox readings. CC BY 4.0.
+            <a href="https://www.openslr.org/31/" target="_blank" rel="noopener">Where it came from</a>,
+            <a href="/media/provenance.json" download>file list</a>
           </p>
           <code id="source-hash"></code>
         </details>
       </section>
     </main>
     <footer>
-      <span>16,000 Hz · mono PCM16 source</span
-      ><span>Offline engineering study · no clinical or embedded-device claim</span>
+      <span>16,000 samples a second, one channel</span
+      ><span>Everything runs on this computer</span>
     </footer>
     <dialog id="evidence-dialog">
       <div class="dialog-title">
-        <h2>Qualification</h2>
+        <h2>Is it right?</h2>
         <button id="close-evidence">Close</button>
       </div>
       <div id="qualification"></div>
       <p class="technical-note">
-        Independent corpus agreement is a numerical check, not a listening-quality or real-time
-        guarantee. Browser timings include adapter overhead; scheduled worker yields are included in
-        total duration.
+        Matching numbers mean the maths is right. They don’t say whether it sounds nice.
       </p>
       <code id="wasm-hash"></code>
     </dialog>
