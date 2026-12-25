@@ -42,6 +42,8 @@ jobs:
       - run: python scripts/fetch_toolchain.py
       - run: python scripts/build.py --cxx g++
       - run: runtime/build/test-dsp
+      - name: Put the fresh build in the page
+        run: node tapes/build.mjs
       - run: node --test
       - run: node scripts/render_examples.mjs
       - run: python scripts/verify_dsp.py
